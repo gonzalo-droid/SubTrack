@@ -16,7 +16,6 @@ Al cerrar una tarea, bórrala de aquí y anota la decisión en `DECISIONES.md` s
 
 - [ ] **Firebase iOS** — Registrar la app iOS `com.gondroid.subtrack` en el proyecto `subtrack-f4dd3`, bajar `GoogleService-Info.plist` a `iosApp/iosApp/` y poner `TEAM_ID` y `GOOGLE_REVERSED_CLIENT_ID` en `iosApp/Configuration/Secrets.xcconfig`. Sin eso, en iOS el login real y la sincronización no funcionan (la app abre igual).
 - [ ] **Sign in with Apple** — App Store (guía 4.8) exige "Iniciar sesión con Apple" si la app ofrece Google. Agregarlo antes de enviar a revisión (AuthBridge + botón en el onboarding, solo iOS).
-- [ ] **Ícono de iOS** — `Assets.xcassets/AppIcon` está vacío: exportar el ícono de 1024×1024.
 - [ ] **Probar en iPhone real** — Login con Google, sincronización, borrar cuenta, compartir CSV, WhatsApp y selector de fotos (en el simulador solo se probó con `-fakeAuth`).
 - [ ] **Maestro en iOS** — Correr los flujos de `.maestro/` contra el simulador (falta pasar `-fakeAuth` como argumento de lanzamiento).
 

@@ -96,8 +96,11 @@ Las tres son de Google Fonts (licencia OFL) y están dentro de la app en `compos
   (`SubTrack.`). Aparece en la parte de arriba de "Crea tu cuenta".
 - **Mosaico del onboarding:** cuadrado redondeado con el degradado verde a azul y un candado blanco (ícono de
   Material `Lock`). Es decorativo, no es un logo.
-- **Ícono actual:** no existe. Android usa el robot por defecto de Android Studio (fondo `#3DDC84` con cuadrícula);
-  iOS tiene `AppIcon` vacío. **Los dos bloquean la publicación.**
+- **Ícono actual (opción D, elegida el 2026-11-27):** un nodo verde `#32D74B` que se reparte en dos nodos blancos
+  `#F5F5F7` sobre `#050506`: una suscripción compartida entre varias personas. Maestro en
+  [`docs/brand/subtrack-icon.svg`](brand/subtrack-icon.svg) y la versión de 512 px para Play en
+  `docs/brand/subtrack-icon-512.png`; instalado en `androidApp/src/main/res` (adaptativo con capa monocroma) y en
+  `iosApp/iosApp/Assets.xcassets/AppIcon.appiconset`.
 
 ## Formas y estilo
 
