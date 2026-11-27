@@ -39,7 +39,7 @@ Formato: fecha, decisión, por qué, y qué la haría cambiar.
 
 ## 2026-11-27 — Cuenta obligatoria (ACC-04)
 
-- **Decisión:** la app sigue pidiendo iniciar sesión con Google en el onboarding; no hay modo sin cuenta.
+- **Decisión:** la app sigue pidiendo iniciar sesión (Google, y en iOS también Apple) en el onboarding; no hay modo sin cuenta.
 - **Por qué:** la cobranza compartida (miembros con app, solicitudes de salida) y el respaldo en Firestore dependen de una cuenta; un modo local duplicaría el flujo y el soporte de migración de datos.
 - **Cambiaría si:** las métricas muestran abandono en el paso de login, o la app se usa sobre todo para suscripciones personales.
 
@@ -54,3 +54,16 @@ Formato: fecha, decisión, por qué, y qué la haría cambiar.
 - **Decisión:** Firebase Auth (Google con Credential Manager) y Firestore (`users/{uid}/…`) como espejo del store en memoria; Room es la caché offline. Sin Ktor ni API REST propia.
 - **Por qué:** la app no procesa pagos ni necesita lógica de servidor todavía; Firestore da sincronización y modo offline sin mantener un servidor. Las reglas de seguridad viven en `firestore.rules`.
 - **Cambiaría si:** hace falta lógica del lado del servidor que no quepa en Cloud Functions, o el costo de Firestore crece más que el de un backend propio.
+
+## 2026-11-27 — Sin pantalla de error con "Reintentar" (UIS-01)
+
+- **Decisión:** las pantallas tienen carga (esqueletos), vacío y contenido, pero no un estado de error con "Reintentar". Los errores de red solo aparecen en las operaciones de cuenta (entrar, cerrar sesión, borrar), como mensaje.
+- **Por qué:** las pantallas leen el store en memoria que llena Room; nunca esperan a la red, así que no hay una carga que pueda fallar y reintentarse. Firestore sincroniza por detrás.
+- **Cambiaría si:** alguna pantalla pasa a leer directo de la red (por ejemplo, datos de miembros que viven en la cuenta de otro usuario).
+
+## 2026-11-27 — Sign in with Apple solo en iOS (App Store 4.8)
+
+- **Decisión:** iOS ofrece "Continuar con Apple" con el botón nativo de Apple, arriba del de Google; Android sigue solo con Google. Al borrar la cuenta se pide iniciar sesión otra vez con el mismo proveedor y, si es Apple, se revoca su token antes de borrar (5.1.1(v)).
+- **Por qué:** App Store exige Apple cuando la app ofrece otro login social; Play no lo pide y en Android la cuenta de Google ya está en el teléfono.
+- **Falta en consola:** activar la capacidad "Sign in with Apple" en el App ID y el proveedor Apple en Firebase Authentication.
+
