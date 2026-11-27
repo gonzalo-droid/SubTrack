@@ -1,10 +1,14 @@
 package com.gondroid.subtrack.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.ImageBitmap
 import com.gondroid.subtrack.core.auth.AuthConfig
-import com.gondroid.subtrack.domain.model.GoogleCredential
+import com.gondroid.subtrack.domain.model.SignInCredential
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.useContents
@@ -46,22 +50,49 @@ import platform.darwin.dispatch_get_main_queue
 import kotlin.coroutines.resume
 
 @Composable
-actual fun rememberGoogleSignIn(): GoogleSignInLauncher {
+actual fun rememberGoogleSignIn(): SignInLauncher {
     val bridge = koinInject<GoogleSignInNativeBridge>()
     return remember(bridge) {
-        GoogleSignInLauncher {
-            if (AuthConfig.useFakeAuth) return@GoogleSignInLauncher Result.success(GoogleCredential(AuthConfig.FAKE_TOKEN))
+        SignInLauncher {
+            if (AuthConfig.useFakeAuth) return@SignInLauncher Result.success(SignInCredential.Google(AuthConfig.FAKE_TOKEN))
             suspendCancellableCoroutine { cont ->
                 bridge.signIn { idToken, accessToken, error ->
                     cont.resume(
                         when {
                             error != null -> Result.failure(NativeBridgeException(error))
                             idToken == null -> Result.success(null)
-                            else -> Result.success(GoogleCredential(idToken, accessToken))
+                            else -> Result.success(SignInCredential.Google(idToken, accessToken))
                         }
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+actual fun rememberAppleSignIn(): AppleSignIn? {
+    val bridge = koinInject<AppleSignInNativeBridge>()
+    return remember(bridge) {
+        val launcher = SignInLauncher {
+            if (AuthConfig.useFakeAuth) {
+                return@SignInLauncher Result.success(SignInCredential.Apple(AuthConfig.FAKE_TOKEN, rawNonce = AuthConfig.FAKE_TOKEN))
+            }
+            suspendCancellableCoroutine { cont ->
+                bridge.requestSignIn { idToken, rawNonce, fullName, authorizationCode, error ->
+                    cont.resume(
+                        when {
+                            error != null -> Result.failure(NativeBridgeException(error))
+                            idToken == null || rawNonce == null -> Result.success(null)
+                            else -> Result.success(SignInCredential.Apple(idToken, rawNonce, fullName, authorizationCode))
+                        }
+                    )
+                }
+            }
+        }
+        AppleSignIn(launcher) { onClick, modifier ->
+            val currentOnClick by rememberUpdatedState(onClick)
+            UIKitView(factory = { bridge.makeButton { currentOnClick() } }, modifier = modifier)
         }
     }
 }

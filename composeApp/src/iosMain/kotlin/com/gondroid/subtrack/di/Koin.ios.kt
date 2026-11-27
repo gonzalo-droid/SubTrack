@@ -7,6 +7,7 @@ import com.gondroid.subtrack.core.preferences.createUserPrefsDataStore
 import com.gondroid.subtrack.data.local.SubTrackDatabase
 import com.gondroid.subtrack.data.local.buildSubTrack
 import com.gondroid.subtrack.platform.AuthBridge
+import com.gondroid.subtrack.platform.AppleSignInNativeBridge
 import com.gondroid.subtrack.platform.AuthNativeBridge
 import com.gondroid.subtrack.platform.ExternalActions
 import com.gondroid.subtrack.platform.GoogleSignInNativeBridge
@@ -38,6 +39,7 @@ fun initKoinIos(
     firestore: FirestoreNativeBridge,
     auth: AuthNativeBridge,
     googleSignIn: GoogleSignInNativeBridge,
+    appleSignIn: AppleSignInNativeBridge,
     isDebug: Boolean
 ): KoinApplication {
     AppEnvironment.isDebug = isDebug
@@ -45,6 +47,7 @@ fun initKoinIos(
         single { firestore }
         single { auth }
         single { googleSignIn }
+        single { appleSignIn }
     }
     return startKoin { modules(bridges, platformModule, dataModule, domainModule, uiModule) }
 }

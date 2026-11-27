@@ -1,17 +1,28 @@
 package com.gondroid.subtrack.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
-import com.gondroid.subtrack.domain.model.GoogleCredential
+import com.gondroid.subtrack.domain.model.SignInCredential
 
-/** Google's account picker. A null credential means the user closed it. */
-fun interface GoogleSignInLauncher {
-    suspend fun signIn(): Result<GoogleCredential?>
+/** A platform sign-in sheet. A null credential means the user closed it. */
+fun interface SignInLauncher {
+    suspend fun signIn(): Result<SignInCredential?>
 }
 
 /** Credential Manager on Android, the GoogleSignIn package (through Swift) on iOS. */
 @Composable
-expect fun rememberGoogleSignIn(): GoogleSignInLauncher
+expect fun rememberGoogleSignIn(): SignInLauncher
+
+/** Sign in with Apple: the sheet and Apple's own button, which its guidelines require as is. */
+class AppleSignIn(
+    val launcher: SignInLauncher,
+    val button: @Composable (onClick: () -> Unit, modifier: Modifier) -> Unit
+)
+
+/** Null on Android: App Store guideline 4.8 only asks for it on iOS. */
+@Composable
+expect fun rememberAppleSignIn(): AppleSignIn?
 
 /** True where the system asks before showing notifications (Android 13+, iOS). */
 expect val notificationsNeedPermission: Boolean

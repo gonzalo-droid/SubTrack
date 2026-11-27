@@ -26,6 +26,7 @@ struct iOSApp: App {
             firestore: FirestoreBridge(),
             auth: FirebaseAuthBridge(),
             googleSignIn: GoogleSignInBridge(),
+            appleSignIn: AppleSignInBridge(),
             isDebug: isDebug
         )
     }

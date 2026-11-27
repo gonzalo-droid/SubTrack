@@ -14,7 +14,7 @@ import com.gondroid.subtrack.domain.util.randomId
 
 import com.gondroid.subtrack.domain.util.currentTimeMillis
 
-import com.gondroid.subtrack.domain.model.GoogleCredential
+import com.gondroid.subtrack.domain.model.SignInCredential
 
 import com.gondroid.subtrack.core.util.logError
 
@@ -114,11 +114,11 @@ class OnboardingViewModel(
 
     // ── Auth ──────────────────────────────────────────────────────────────────
 
-    fun authenticateWithGoogle(credential: GoogleCredential) = authenticate { authenticateUser.withGoogle(credential) }
+    fun signIn(credential: SignInCredential) = authenticate { authenticateUser(credential) }
 
-    /** The account picker failed before reaching Firebase (no Google account, no network...). */
-    fun onGoogleSignInFailed() {
-        _authState.value = AuthState.Error(DataError.Unknown("Google sign-in failed"))
+    /** The sign-in sheet failed before reaching Firebase (no Google account, no network...). */
+    fun onSignInSheetFailed() {
+        _authState.value = AuthState.Error(DataError.Unknown("Sign-in sheet failed"))
     }
 
     private fun authenticate(block: suspend () -> AppResult<User>) {

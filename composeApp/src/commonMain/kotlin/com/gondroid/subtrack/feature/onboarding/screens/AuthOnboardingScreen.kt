@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -73,7 +74,9 @@ import com.gondroid.subtrack.feature.onboarding.AuthState
 fun AuthOnboardingScreen(
     authState: AuthState,
     onGoogleSignIn: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Apple's own button, iOS only (App Store guideline 4.8); shown first and as large as Google's. */
+    appleButton: (@Composable (Modifier) -> Unit)? = null
 ) {
     val rotation by rememberRotation()
     val isLoading = authState is AuthState.Authenticating
@@ -153,6 +156,11 @@ fun AuthOnboardingScreen(
             Spacer(Modifier.height(Spacing.s))
         }
 
+        appleButton?.let { button ->
+            button(Modifier.fillMaxWidth().height(AUTH_BUTTON_HEIGHT))
+            Spacer(Modifier.height(Spacing.s))
+        }
+
         // Google button
         AuthButton(
             icon = { Icon(CustomIcons.Google, null, modifier = Modifier.size(20.dp), tint = Color.Unspecified) },
@@ -162,10 +170,8 @@ fun AuthOnboardingScreen(
             enabled = !isLoading,
             onClick = onGoogleSignIn,
             isLoading = isLoading,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().heightIn(min = AUTH_BUTTON_HEIGHT)
         )
-
-        // Android only signs in with Google; Apple sign-in belongs to the iOS app (B3).
 
         Spacer(Modifier.height(Spacing.m))
 
@@ -184,6 +190,8 @@ fun AuthOnboardingScreen(
     }
 }
 
+private val AUTH_BUTTON_HEIGHT = 52.dp
+
 @Composable
 private fun AuthButton(
     icon: @Composable () -> Unit,
@@ -200,7 +208,7 @@ private fun AuthButton(
             .clip(SubTrackShapes.l)
             .background(containerColor)
             .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = Spacing.m, vertical = 14.dp),
+            .padding(horizontal = Spacing.m, vertical = Spacing.s),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
