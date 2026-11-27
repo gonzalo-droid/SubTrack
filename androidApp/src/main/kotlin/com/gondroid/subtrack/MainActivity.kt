@@ -1,6 +1,8 @@
 package com.gondroid.subtrack
 
+import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -13,7 +15,11 @@ class MainActivity : ComponentActivity() {
         if (BuildConfig.DEBUG && intent.getBooleanExtra(AuthConfig.FAKE_AUTH_EXTRA, false)) {
             AuthConfig.useFakeAuth = true
         }
-        enableEdgeToEdge()
+        // The app is dark-only: light system-bar icons even when the phone is in light mode
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContent { App() }
     }
 }
