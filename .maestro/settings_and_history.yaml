@@ -7,12 +7,12 @@ appId: com.gondroid.subtrack
 - assertVisible: "Ajustes"
 - assertVisible: "Datos personales"
 - assertVisible: "Exportar mis datos"
-- back
+- tapOn: "Volver"                    # botón de la app: iOS no tiene atrás del sistema
 - tapOn: "Suscripciones"
 - tapOn: "Netflix Premium"
 - tapOn: "María.*"
 - tapOn: "Ver historial.*"
 - assertVisible: "Historial de pagos"
 - assertVisible: ".*puntual|Sin meses cerrados todavía"
-- back
+- tapOn: "Volver"                    # botón de la app: iOS no tiene atrás del sistema
 - assertVisible: "Netflix Premium"
