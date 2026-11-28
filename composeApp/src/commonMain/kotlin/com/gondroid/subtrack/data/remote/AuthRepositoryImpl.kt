@@ -42,8 +42,10 @@ class AuthRepositoryImpl(
     override fun signInProvider(): SignInProvider? = auth.currentProvider()
 
     override suspend fun signOut(): AppResult<Unit> = dataCall {
-        sync.stop()
-        auth.signOut()
+        if (!AuthConfig.useFakeAuth) {
+            sync.stop()
+            auth.signOut()
+        }
         clearDevice()
     }
 
