@@ -9,7 +9,10 @@ appId: com.gondroid.subtrack
 - tapOn: "Más opciones"
 - tapOn: "Editar"
 - assertVisible: "Guardar cambios"
-- back                                # atrás sale de la edición sin guardar
+- tapOn: "Cerrar asistente"           # salir de la edición sin guardar (iOS no tiene atrás del sistema)
+- tapOn:
+    text: "Descartar"
+    optional: true
 - assertVisible: "Cobrar a .*"
 - tapOn: "Más opciones"
 - tapOn: "Editar"
@@ -28,6 +31,8 @@ appId: com.gondroid.subtrack
 - tapOn: "Más opciones"
 - tapOn: "Eliminar"
 - assertVisible: "¿Eliminar Netflix Premium?"
-- tapOn: "Eliminar"                    # botón del diálogo
+- tapOn:                               # botón del diálogo
+    text: "Eliminar"
+    below: "¿Eliminar Netflix Premium?"
 - assertVisible: "Suscripción eliminada"
 - assertNotVisible: "Netflix Premium"

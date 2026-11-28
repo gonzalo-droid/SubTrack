@@ -8,7 +8,9 @@ appId: com.gondroid.subtrack
     element: "Cerrar sesión"
 - tapOn: "Cerrar sesión"
 - assertVisible: "¿Cerrar sesión?"
-- tapOn: "Cerrar sesión"         # con el diálogo abierto solo queda su botón
+- tapOn:                         # el botón del diálogo; en iOS la fila de atrás sigue en el árbol
+    text: "Cerrar sesión"
+    rightOf: "Cancelar"
 - extendedWaitUntil:
     visible: "Saltar"
     timeout: 30000
@@ -30,7 +32,9 @@ appId: com.gondroid.subtrack
     element: "Eliminar cuenta"
 - tapOn: "Eliminar cuenta"
 - assertVisible: "¿Eliminar tu cuenta?"
-- tapOn: "Eliminar"
+- tapOn:
+    text: "Eliminar"
+    rightOf: "Cancelar"
 - extendedWaitUntil:
     visible: "Saltar"
     timeout: 30000

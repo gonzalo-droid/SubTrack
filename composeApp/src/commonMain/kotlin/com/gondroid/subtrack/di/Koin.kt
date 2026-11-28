@@ -36,6 +36,7 @@ import com.gondroid.subtrack.domain.usecase.alias.GetUserAliasUseCase
 import com.gondroid.subtrack.domain.usecase.alias.UpdateUserAliasUseCase
 import com.gondroid.subtrack.domain.usecase.auth.AuthenticateUserUseCase
 import com.gondroid.subtrack.domain.usecase.auth.DeleteAccountUseCase
+import com.gondroid.subtrack.domain.usecase.auth.GetSignInProviderUseCase
 import com.gondroid.subtrack.domain.usecase.auth.SignOutUseCase
 import com.gondroid.subtrack.domain.usecase.member.AddMemberUseCase
 import com.gondroid.subtrack.domain.usecase.member.ApproveExitRequestUseCase
@@ -134,6 +135,7 @@ val domainModule = module {
     factoryOf(::UpdateUserAliasUseCase)
     factoryOf(::AuthenticateUserUseCase)
     factoryOf(::DeleteAccountUseCase)
+    factoryOf(::GetSignInProviderUseCase)
     factoryOf(::SignOutUseCase)
     factoryOf(::AddMemberUseCase)
     factoryOf(::ApproveExitRequestUseCase)

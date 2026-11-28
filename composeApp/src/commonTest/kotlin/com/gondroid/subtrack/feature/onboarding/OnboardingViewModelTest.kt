@@ -11,7 +11,7 @@ import com.gondroid.subtrack.core.preferences.UserPreferences
 import com.gondroid.subtrack.core.preferences.createUserPrefsDataStore
 import com.gondroid.subtrack.core.result.AppResult
 import com.gondroid.subtrack.core.result.DataError
-import com.gondroid.subtrack.domain.model.GoogleCredential
+import com.gondroid.subtrack.domain.model.SignInCredential
 import com.gondroid.subtrack.domain.model.ServiceTemplate
 import com.gondroid.subtrack.domain.model.User
 import com.gondroid.subtrack.domain.model.enums.SubscriptionCategory
@@ -51,9 +51,10 @@ class OnboardingViewModelTest {
     @AfterTest fun tearDown() = created.forEach { it.viewModelScope.cancel() }
 
     private class FakeAuth(private val result: AppResult<User>) : AuthRepository {
-        override suspend fun signInWithGoogle(credential: GoogleCredential) = result
+        override suspend fun signIn(credential: SignInCredential) = result
+        override fun signInProvider() = null
         override suspend fun signOut(): AppResult<Unit> = AppResult.Success(Unit)
-        override suspend fun deleteAccount(credential: GoogleCredential): AppResult<Unit> = AppResult.Success(Unit)
+        override suspend fun deleteAccount(credential: SignInCredential): AppResult<Unit> = AppResult.Success(Unit)
     }
 
     private inner class FakeUsers : UserRepository {
@@ -83,7 +84,7 @@ class OnboardingViewModelTest {
         val vm = viewModel(AppResult.Success(user))
         vm.authState.test {
             assertEquals(AuthState.Idle, awaitItem())
-            vm.authenticateWithGoogle(GoogleCredential("token"))
+            vm.signIn(SignInCredential.Google("token"))
             assertEquals(AuthState.Authenticating, awaitItem())
             assertEquals(AuthState.Authenticated(user), awaitItem())
         }
@@ -95,7 +96,7 @@ class OnboardingViewModelTest {
         vm.skipToAuth()
         vm.authState.test {
             assertEquals(AuthState.Idle, awaitItem())
-            vm.authenticateWithGoogle(GoogleCredential("token"))
+            vm.signIn(SignInCredential.Google("token"))
             assertEquals(AuthState.Authenticating, awaitItem())
             assertEquals(AuthState.Error(DataError.Network), awaitItem())
         }

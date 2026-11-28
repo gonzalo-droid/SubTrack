@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.feature.onboarding
 
+import com.gondroid.subtrack.platform.SignInLauncher
+import com.gondroid.subtrack.platform.rememberAppleSignIn
 import com.gondroid.subtrack.platform.rememberGoogleSignIn
 
 import com.gondroid.subtrack.resources.Res
@@ -53,6 +55,7 @@ fun OnboardingFlow(
     val createdServiceName by vm.createdServiceName.collectAsStateWithLifecycle()
     val userFirstName by vm.userFirstName.collectAsStateWithLifecycle()
     val googleSignIn = rememberGoogleSignIn()
+    val appleSignIn = rememberAppleSignIn()
 
     // Each time the flow enters composition (first launch or after a sign-out) it starts over;
     // rememberSaveable keeps a rotation from restarting it.
@@ -64,6 +67,15 @@ fun OnboardingFlow(
         }
     }
     val scope = rememberCoroutineScope()
+    // The sheets are platform UI, so they run here; a closed sheet does nothing
+    fun signInWith(launcher: SignInLauncher) {
+        if (authState is AuthState.Authenticating) return
+        scope.launch {
+            launcher.signIn()
+                .onSuccess { credential -> credential?.let(vm::signIn) }
+                .onFailure { vm.onSignInSheetFailed() }
+        }
+    }
 
     AnimatedContent(
         targetState = step,
@@ -102,13 +114,9 @@ fun OnboardingFlow(
             )
             OnboardingStep.AUTH -> AuthOnboardingScreen(
                 authState = authState,
-                onGoogleSignIn = {
-                    // The account picker is platform UI, so it runs here; a closed picker does nothing
-                    scope.launch {
-                        googleSignIn.signIn()
-                            .onSuccess { token -> token?.let(vm::authenticateWithGoogle) }
-                            .onFailure { vm.onGoogleSignInFailed() }
-                    }
+                onGoogleSignIn = { signInWith(googleSignIn) },
+                appleButton = appleSignIn?.let { apple ->
+                    { modifier -> apple.button({ signInWith(apple.launcher) }, modifier) }
                 },
                 modifier = Modifier.fillMaxSize()
             )

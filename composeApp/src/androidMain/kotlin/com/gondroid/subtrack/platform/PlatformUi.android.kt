@@ -20,11 +20,14 @@ import com.google.zxing.WriterException
 import com.google.zxing.qrcode.QRCodeWriter
 
 @Composable
-actual fun rememberGoogleSignIn(): GoogleSignInLauncher {
+actual fun rememberGoogleSignIn(): SignInLauncher {
     // Credential Manager needs the Activity, which is the composition's context
     val context = LocalContext.current
-    return remember(context) { GoogleSignInLauncher { GoogleIdTokenProvider.request(context) } }
+    return remember(context) { SignInLauncher { GoogleIdTokenProvider.request(context) } }
 }
+
+@Composable
+actual fun rememberAppleSignIn(): AppleSignIn? = null
 
 actual val notificationsNeedPermission: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
 

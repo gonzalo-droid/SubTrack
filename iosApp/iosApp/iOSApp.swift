@@ -15,8 +15,10 @@ struct iOSApp: App {
         }
         #if DEBUG
         let isDebug = true
-        // E2E and manual tests: `-fakeAuth` skips the real Google sign-in, like the Android intent extra
-        if ProcessInfo.processInfo.arguments.contains("-\(AuthConfig.shared.FAKE_AUTH_EXTRA)") {
+        // E2E and manual tests: `-fakeAuth` skips the real sign-in, like the Android intent extra (Maestro passes it without the dash)
+        let fakeAuth = AuthConfig.shared.FAKE_AUTH_EXTRA
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-\(fakeAuth)") || arguments.contains(fakeAuth) {
             AuthConfig.shared.useFakeAuth = true
         }
         #else
@@ -26,6 +28,7 @@ struct iOSApp: App {
             firestore: FirestoreBridge(),
             auth: FirebaseAuthBridge(),
             googleSignIn: GoogleSignInBridge(),
+            appleSignIn: AppleSignInBridge(),
             isDebug: isDebug
         )
     }

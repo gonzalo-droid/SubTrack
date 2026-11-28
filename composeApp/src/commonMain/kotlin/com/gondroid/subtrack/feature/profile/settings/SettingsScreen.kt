@@ -16,6 +16,8 @@ import com.gondroid.subtrack.platform.deviceSummary
 import com.gondroid.subtrack.resources.common_error_offline
 import com.gondroid.subtrack.core.result.isConnectivity
 import com.gondroid.subtrack.platform.ExternalActions
+import com.gondroid.subtrack.domain.model.SignInProvider
+import com.gondroid.subtrack.platform.rememberAppleSignIn
 import com.gondroid.subtrack.platform.rememberGoogleSignIn
 import org.koin.compose.koinInject
 import com.gondroid.subtrack.resources.Res
@@ -119,6 +121,7 @@ fun SettingsScreen(
     val viewModel: SettingsViewModel = koinViewModel()
     val externalActions = koinInject<ExternalActions>()
     val googleSignIn = rememberGoogleSignIn()
+    val appleSignIn = rememberAppleSignIn()
     val messenger = LocalSnackbarMessenger.current
     val scope = rememberCoroutineScope()
     val exportChooserTitle = stringResource(Res.string.settings_export_chooser)
@@ -146,9 +149,10 @@ fun SettingsScreen(
         DeleteAccountDialog(
             onConfirm = {
                 showDeleteDialog = false
-                // Firebase asks for a fresh Google sign-in before deleting; a closed picker cancels
+                // Firebase asks for a fresh sign-in with the account's provider before deleting; a closed sheet cancels
+                val reauth = appleSignIn?.launcher?.takeIf { uiState.signInProvider == SignInProvider.APPLE } ?: googleSignIn
                 scope.launch {
-                    googleSignIn.signIn()
+                    reauth.signIn()
                         .onSuccess { token -> token?.let(viewModel::deleteAccount) }
                         .onFailure { viewModel.onReauthFailed() }
                 }

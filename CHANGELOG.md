@@ -22,6 +22,8 @@ First version: Android and iOS from one Kotlin Multiplatform codebase.
 - English translation and per-app language (Spanish by default)
 - Notification permission asked right after the first subscription, never at launch
 - iOS app (iPhone, iOS 16+) with Firebase Auth, Firestore and Google Sign-In through Swift bridges
+- Sign in with Apple on iOS, with token revocation when the account is deleted
+- App icon on Android (adaptive, with monochrome layer) and iOS
 - Minimum supported version in `config/app` with an "Update the app" screen that never blocks offline
 - `schemaVersion` in the user document so future data changes stay compatible
 - Own pages (privacy, terms) open in an in-app browser: Custom Tabs on Android, Safari view on iOS
@@ -42,6 +44,7 @@ First version: Android and iOS from one Kotlin Multiplatform codebase.
 - The bulk reminder used the default templates instead of the user's edited ones
 - Exception text could reach the user; screens now show a generic or no-connection message
 - Android backups no longer copy the app's local data (phones and amounts of other people)
+- Dark status bar icons on the dark app when the phone is in light mode (Android)
 - Admin badge used a fixed id instead of the signed-in user
 - Debt counted differently across screens; one definition now
 - Large fonts broke the dashboard and the bottom bar; touch targets below 48 dp; missing TalkBack labels

@@ -1,3 +1,5 @@
+import AuthenticationServices
+import CryptoKit
 import Foundation
 import UIKit
 import ComposeApp
@@ -73,14 +75,34 @@ final class FirestoreBridge: FirestoreNativeBridge {
 final class FirebaseAuthBridge: AuthNativeBridge {
     func currentUserId() -> String? { firebaseReady ? Auth.auth().currentUser?.uid : nil }
 
+    func currentProviderId() -> String? {
+        guard firebaseReady, let user = Auth.auth().currentUser else { return nil }
+        let providers = user.providerData.map(\.providerID)
+        return providers.contains("apple.com") ? "apple.com" : (providers.first ?? user.providerID)
+    }
+
     func signInWithGoogle(idToken: String, accessToken: String, completion: @escaping (String?, String?) -> Void) {
+        signIn(with: GoogleAuthProvider.credential(withIDToken: idToken, accessToken: accessToken), fullName: nil, completion: completion)
+    }
+
+    func signInWithApple(idToken: String, rawNonce: String, fullName: String?, completion: @escaping (String?, String?) -> Void) {
+        let credential = OAuthProvider.appleCredential(withIDToken: idToken, rawNonce: rawNonce, fullName: nil)
+        signIn(with: credential, fullName: fullName, completion: completion)
+    }
+
+    private func signIn(with credential: AuthCredential, fullName: String?, completion: @escaping (String?, String?) -> Void) {
         guard firebaseReady else { return completion(nil, notConfigured) }
-        let credential = GoogleAuthProvider.credential(withIDToken: idToken, accessToken: accessToken)
         Auth.auth().signIn(with: credential) { result, error in
             if let error { return completion(nil, describe(error)) }
             guard let user = result?.user else { return completion(nil, "Firebase returned no user") }
+            // Apple shares the name only on the first sign-in: keep it in the Firebase profile
+            if user.displayName == nil, let fullName, !fullName.isEmpty {
+                let change = user.createProfileChangeRequest()
+                change.displayName = fullName
+                change.commitChanges(completion: nil)
+            }
             var json: [String: Any] = ["uid": user.uid]
-            json["displayName"] = user.displayName
+            json["displayName"] = user.displayName ?? fullName
             json["email"] = user.email
             json["phone"] = user.phoneNumber
             json["photoUrl"] = user.photoURL?.absoluteString
@@ -90,9 +112,16 @@ final class FirebaseAuthBridge: AuthNativeBridge {
     }
 
     func reauthenticate(idToken: String, accessToken: String, completion: @escaping (String?) -> Void) {
+        reauthenticate(with: GoogleAuthProvider.credential(withIDToken: idToken, accessToken: accessToken), completion: completion)
+    }
+
+    func reauthenticateWithApple(idToken: String, rawNonce: String, completion: @escaping (String?) -> Void) {
+        reauthenticate(with: OAuthProvider.appleCredential(withIDToken: idToken, rawNonce: rawNonce, fullName: nil), completion: completion)
+    }
+
+    private func reauthenticate(with credential: AuthCredential, completion: @escaping (String?) -> Void) {
         guard firebaseReady else { return completion(notConfigured) }
         guard let user = Auth.auth().currentUser else { return completion("No signed-in user") }
-        let credential = GoogleAuthProvider.credential(withIDToken: idToken, accessToken: accessToken)
         user.reauthenticate(with: credential) { _, error in completion(error.map(describe)) }
     }
 
@@ -107,10 +136,16 @@ final class FirebaseAuthBridge: AuthNativeBridge {
         }
     }
 
-    func deleteCurrentUser(completion: @escaping (String?) -> Void) {
+    func deleteCurrentUser(appleAuthorizationCode: String?, completion: @escaping (String?) -> Void) {
         guard firebaseReady else { return completion(notConfigured) }
         guard let user = Auth.auth().currentUser else { return completion("No signed-in user") }
-        user.delete { error in completion(error.map(describe)) }
+        let delete = { user.delete { error in completion(error.map(describe)) } }
+        // App Store guideline 5.1.1(v): deleting an Apple account also revokes its token
+        guard let appleAuthorizationCode else { return delete() }
+        Auth.auth().revokeToken(withAuthorizationCode: appleAuthorizationCode) { error in
+            if let error { return completion(describe(error)) }
+            delete()
+        }
     }
 }
 
@@ -136,12 +171,73 @@ final class GoogleSignInBridge: GoogleSignInNativeBridge {
     }
 
     private static func topViewController() -> UIViewController? {
-        let window = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .flatMap { $0.windows }
-            .first { $0.isKeyWindow }
-        var top = window?.rootViewController
+        var top = keyWindow()?.rootViewController
         while let presented = top?.presentedViewController { top = presented }
         return top
+    }
+}
+
+private func keyWindow() -> UIWindow? {
+    UIApplication.shared.connectedScenes
+        .compactMap { $0 as? UIWindowScene }
+        .flatMap { $0.windows }
+        .first { $0.isKeyWindow }
+}
+
+/// Sign in with Apple (App Store guideline 4.8). Firebase checks the identity token against the SHA-256 of the nonce.
+final class AppleSignInBridge: NSObject, AppleSignInNativeBridge, ASAuthorizationControllerDelegate,
+    ASAuthorizationControllerPresentationContextProviding {
+    private var pending: ((String?, String?, String?, String?, String?) -> Void)?
+    private var rawNonce = ""
+
+    func requestSignIn(completion: @escaping (String?, String?, String?, String?, String?) -> Void) {
+        pending = completion
+        rawNonce = Self.randomNonce()
+        let request = ASAuthorizationAppleIDProvider().createRequest()
+        request.requestedScopes = [.fullName, .email]
+        request.nonce = SHA256.hash(data: Data(rawNonce.utf8)).map { String(format: "%02x", $0) }.joined()
+        let controller = ASAuthorizationController(authorizationRequests: [request])
+        controller.delegate = self
+        controller.presentationContextProvider = self
+        controller.performRequests()
+    }
+
+    func makeButton(onTap: @escaping () -> Void) -> UIView {
+        let button = ASAuthorizationAppleIDButton(authorizationButtonType: .continue, authorizationButtonStyle: .white)
+        button.cornerRadius = 12
+        button.addAction(UIAction { _ in onTap() }, for: .touchUpInside)
+        return button
+    }
+
+    func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        keyWindow() ?? ASPresentationAnchor()
+    }
+
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+        guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+              let tokenData = credential.identityToken, let idToken = String(data: tokenData, encoding: .utf8) else {
+            return finish(nil, nil, nil, nil, "Apple returned no identity token")
+        }
+        let name = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) }.flatMap { $0.isEmpty ? nil : $0 }
+        let code = credential.authorizationCode.flatMap { String(data: $0, encoding: .utf8) }
+        finish(idToken, rawNonce, name, code, nil)
+    }
+
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+        // Closing the sheet is not an error for the app
+        if (error as? ASAuthorizationError)?.code == .canceled { return finish(nil, nil, nil, nil, nil) }
+        finish(nil, nil, nil, nil, describe(error))
+    }
+
+    private func finish(_ idToken: String?, _ nonce: String?, _ name: String?, _ code: String?, _ error: String?) {
+        let completion = pending
+        pending = nil
+        completion?(idToken, nonce, name, code, error)
+    }
+
+    private static func randomNonce(length: Int = 32) -> String {
+        let charset = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._")
+        var generator = SystemRandomNumberGenerator()
+        return String((0..<length).map { _ in charset[Int(generator.next() % UInt64(charset.count))] })
     }
 }

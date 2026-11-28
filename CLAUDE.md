@@ -102,7 +102,7 @@ Cuando recibas una tarea:
    - Unit tests: `./gradlew :composeApp:testAndroidHostTest` (JVM) y `./gradlew :composeApp:iosSimulatorArm64Test` (`commonTest` en iOS)
    - Lint (debe quedar en 0 errores): `./gradlew :androidApp:lintDebug` (revisa también `composeApp`)
    - Screenshot tests: `./gradlew :composeApp:verifyRoborazziAndroidHostTest` (regrabar con `recordRoborazziAndroidHostTest` si el cambio visual es intencional)
-   - E2E: `.maestro/run.sh` con el emulador abierto (limpia datos y fija español antes de cada flujo; los flujos lanzan la app con `fakeAuth: true`, que en debug salta el login real de Google) (si Maestro no conecta, desinstala `dev.mobile.maestro` y `dev.mobile.maestro.test` y reintenta)
+   - E2E: `.maestro/run.sh` con el emulador abierto (limpia datos y fija español antes de cada flujo; los flujos lanzan la app con `fakeAuth: true`, que en debug salta el login real de Google) ; en iOS: `IOS_DEVICE=<udid> .maestro/run.sh` con la app Debug ya compilada; no corras las dos a la vez (si Maestro no conecta, desinstala `dev.mobile.maestro` y `dev.mobile.maestro.test` y reintenta)
    - iOS: `cd iosApp && xcodebuild -project iosApp.xcodeproj -scheme iosApp -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build`; para entrar sin cuenta, lanza con `-fakeAuth` (solo Debug)
    - Versión: `./gradlew check` falla si `iosApp/Configuration/Config.xcconfig` no repite la de `libs.versions.toml` (VER-02)
 6. Reporta con un resumen breve de archivos tocados y por qué
