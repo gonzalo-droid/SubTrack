@@ -17,6 +17,8 @@ if [[ -n $IOS_DEVICE ]]; then
     xcrun simctl uninstall $IOS_DEVICE $APP
     xcrun simctl install $IOS_DEVICE $IOS_APP[1]
     xcrun simctl spawn $IOS_DEVICE defaults write $APP AppleLanguages -array es-PE
+    # Without this the simulator hides the on-screen keyboard and the flows cannot see what it covers
+    xcrun simctl spawn $IOS_DEVICE defaults write com.apple.keyboard.preferences AutomaticMinimizationEnabled -bool false
   }
 else
   device=(--device $(adb get-serialno))   # with a simulator also booted, Maestro could pick it

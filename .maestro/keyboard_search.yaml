@@ -1,0 +1,24 @@
+# Buscar en Suscripciones y Personas: el resultado se abre al primer toque con el teclado abierto.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Suscripciones"
+- tapOn: "Buscar suscripción.*"
+- waitForAnimationToEnd
+- inputText: "Netflix"
+- assertVisible: "Netflix"            # ninguna letra se pierde al escribir
+- tapOn: "Netflix Premium"
+- extendedWaitUntil:
+    visible: "Más opciones"
+    timeout: 5000
+- tapOn: "Volver"
+- tapOn: "Personas"                   # falla si el teclado sigue tapando la barra
+- extendedWaitUntil:
+    visible: "Te deben.*"
+    timeout: 5000
+- tapOn: "Buscar persona.*"
+- inputText: "Ana"
+- tapOn: "Perfil"
+- extendedWaitUntil:
+    visible: "Mis mensajes"
+    timeout: 5000
