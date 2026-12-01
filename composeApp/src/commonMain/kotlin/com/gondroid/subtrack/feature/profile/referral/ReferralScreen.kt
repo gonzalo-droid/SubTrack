@@ -17,6 +17,7 @@ import com.gondroid.subtrack.resources.referral_how_desc
 import com.gondroid.subtrack.resources.referral_how_it_works
 import com.gondroid.subtrack.resources.referral_share_wa_message
 import com.gondroid.subtrack.resources.referral_title
+import com.gondroid.subtrack.resources.settings_download_url
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,7 +85,7 @@ fun ReferralScreen(
             is ReferralUiState.Loading -> {}
             is ReferralUiState.Success -> {
                 val info = state.data.info
-                val referralLink = "https://subtrack.app/r/${info.code}"
+                val referralLink = "${stringResource(Res.string.settings_download_url)}?ref=${info.code}"
 
                 ReferralContent(
                     info = info,

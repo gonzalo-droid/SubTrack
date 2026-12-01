@@ -393,7 +393,7 @@
     <string name="referral_share_wa">WhatsApp</string>
     <string name="referral_share_link">Link</string>
     <string name="referral_share_qr">QR</string>
-    <string name="referral_share_wa_message">Use my code %1$s on SubTrack and we both get 1 free month of Pro 🎉 Download it here: https://subtrack.app/download</string>
+    <string name="referral_share_wa_message">Use my code %1$s on SubTrack and we both get 1 free month of Pro 🎉 Download it here: https://nekodojo.app/en/apps/subtrack/download</string>
     <string name="referral_stats_title">Your referrals</string>
     <string name="referral_stats_see_all">See all →</string>
     <string name="referral_stats_invited">Invited</string>
