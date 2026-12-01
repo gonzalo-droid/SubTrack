@@ -65,5 +65,11 @@ Formato: fecha, decisión, por qué, y qué la haría cambiar.
 
 - **Decisión:** iOS ofrece "Continuar con Apple" con el botón nativo de Apple, arriba del de Google; Android sigue solo con Google. Al borrar la cuenta se pide iniciar sesión otra vez con el mismo proveedor y, si es Apple, se revoca su token antes de borrar (5.1.1(v)).
 - **Por qué:** App Store exige Apple cuando la app ofrece otro login social; Play no lo pide y en Android la cuenta de Google ya está en el teléfono.
-- **Falta en consola:** activar la capacidad "Sign in with Apple" en el App ID y el proveedor Apple en Firebase Authentication.
+- **Consola (2026-12-01):** App ID con la capacidad activa y proveedor Apple habilitado en Firebase. Falta la clave de Apple en Firebase, que es la que permite revocar el token; si la revocación falla, la cuenta se borra igual.
 
+
+## 2026-12-01 — Dominio y titular: Nekodojo
+
+- **Decisión:** la web de SubTrack vive en `nekodojo.app/apps/subtrack` y el titular del copyright es Nekodojo. Los enlaces de referidos usan `…/download?ref=<código>`; `subtrack.app` ya no se usa.
+- **Por qué:** es el sitio del estudio, con las páginas legales publicadas; `subtrack.app` no es nuestro.
+- **Cambiaría si:** se compra un dominio propio para la app. `download` todavía no lee `ref` (pendiente con DL-01).
