@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import com.gondroid.subtrack.core.auth.AuthConfig
 import com.gondroid.subtrack.domain.model.SignInCredential
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
@@ -70,6 +72,7 @@ actual fun rememberGoogleSignIn(): SignInLauncher {
     }
 }
 
+@OptIn(ExperimentalComposeUiApi::class) // placedAsOverlay
 @Composable
 actual fun rememberAppleSignIn(): AppleSignIn? {
     val bridge = koinInject<AppleSignInNativeBridge>()
@@ -92,7 +95,12 @@ actual fun rememberAppleSignIn(): AppleSignIn? {
         }
         AppleSignIn(launcher) { onClick, modifier ->
             val currentOnClick by rememberUpdatedState(onClick)
-            UIKitView(factory = { bridge.makeButton { currentOnClick() } }, modifier = modifier)
+            UIKitView(
+                factory = { bridge.makeButton { currentOnClick() } },
+                modifier = modifier,
+                // As an overlay it punches no hole in the canvas, so the backing shows until it appears
+                properties = UIKitInteropProperties(placedAsOverlay = true)
+            )
         }
     }
 }
