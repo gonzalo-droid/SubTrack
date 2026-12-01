@@ -32,7 +32,6 @@
     <string name="common_error_generic">Something went wrong. Please try again.</string>
 
     <!-- Dashboard — header -->
-    <string name="dashboard_notifications_cd">Notifications</string>
     <string name="dashboard_greeting">Hi, %1$s</string>
 
     <!-- Dashboard — filter tabs -->

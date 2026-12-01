@@ -40,6 +40,7 @@ First version: Android and iOS from one Kotlin Multiplatform codebase.
 - Release builds signed with the upload key from `local.properties`; the build runs without `google-services.json`
 
 ### Fixed
+- The home bell did nothing and always showed a red dot: removed until local reminders exist
 - The keyboard no longer covers "Continue"/"Create"; it hides by tapping outside and when changing screens
 - Search lost letters while typing; editing the payment alias had no effect
 - Percentage split could not be saved and fixed amounts could not be typed; amounts accept a comma

@@ -81,7 +81,6 @@ fun SubTrackNavHost(
                 modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
                 onNavigateToCreate = { navController.navigate(Route.CreateSubscription()) },
-                onNavigateToNotifications = { /* TODO: [fase-futura] */ },
                 onNavigateToProfile = { navController.navigate(Route.Profile) }
             )
         }
