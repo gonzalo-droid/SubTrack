@@ -22,7 +22,7 @@ Al cerrar una tarea, bórrala de aquí y anota la decisión en `DECISIONES.md` s
 ## Baja
 
 - [ ] **PERF-01 (iOS)** — Medir el `.ipa` de Release y el arranque en un iPhone real; Android 0.1.0 ya está en `docs/RENDIMIENTO.md`.
-- [ ] **DOC-04** — Capturas de tienda con la skill `store-screenshots` al preparar la ficha; el ícono de 512 px para Play está en `docs/brand/subtrack-icon-512.png`.
+- [ ] **DOC-04** — Aprobar los textos y las láminas de tienda: guion en `docs/tienda/guion.json`, capturas con `.maestro/visual/store.yaml`; se regeneran con la skill `store-screenshots` (las imágenes no van a git).
 
 ## Antes de activar una función planeada
 

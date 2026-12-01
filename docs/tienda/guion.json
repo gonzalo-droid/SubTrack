@@ -1,0 +1,24 @@
+{
+  "app": "SubTrack",
+  "tiendas": ["play", "ios"],
+  "aviso": "SubTrack no procesa pagos",
+  "marca": {
+    "claro": "#F5F5F7", "oscuro": "#050506", "acento": "#1A7A28", "acentoSobreOscuro": "#32D74B", "detalle": "#32D74B",
+    "fuenteTitulo": "../../composeApp/src/commonMain/composeResources/font/space_grotesk.ttf",
+    "fuenteEtiqueta": "../../composeApp/src/commonMain/composeResources/font/jetbrains_mono.ttf",
+    "icono": "../brand/subtrack-icon-512.png"
+  },
+  "laminas": [
+    {"tipo": "portada", "fondo": "oscuro", "titular": "Tus suscripciones,\n*en orden.*", "sub": "Cuánto pagas cada mes y qué vence pronto.",
+     "captura": {"play": "capturas/android-inicio.png", "ios": "capturas/ios-inicio.png"}},
+    {"tipo": "telefono-arriba", "fondo": "claro", "titular": "Cobra por\n*WhatsApp*.", "sub": "El mensaje ya viene escrito.", "aviso": true,
+     "captura": {"play": "capturas/android-cobrar.png", "ios": "capturas/ios-cobrar.png"}},
+    {"tipo": "telefono-abajo", "fondo": "oscuro", "titular": "Mira quién\n*ya pagó.*", "sub": "Cada miembro con su parte.",
+     "captura": {"play": "capturas/android-detalle.png", "ios": "capturas/ios-detalle.png"}},
+    {"tipo": "portada", "fondo": "claro", "titular": "Cuánto *te deben*,\nde un vistazo.",
+     "captura": {"play": "capturas/android-personas.png", "ios": "capturas/ios-personas.png"}},
+    {"tipo": "lista", "fondo": "acento", "titular": "Y además", "aviso": true,
+     "items": ["Funciona sin conexión", "Reparte a tu manera", "Mensajes a tu estilo", "Exporta tus datos"]}
+  ],
+  "grafico": {"titular": "SubTrack", "sub": "Suscripciones compartidas, en orden."}
+}
