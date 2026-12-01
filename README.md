@@ -161,7 +161,7 @@ The app links its privacy policy and terms from Settings and the sign-in screen:
 
 ## License
 
-Copyright © 2026 <!-- TODO: titular del copyright -->. All rights reserved.
+Copyright © 2026 Nekodojo. All rights reserved.
 
 This source code is proprietary. It may be viewed for reference, but it may not be copied, modified, redistributed, or published to any app store without written permission.
 
