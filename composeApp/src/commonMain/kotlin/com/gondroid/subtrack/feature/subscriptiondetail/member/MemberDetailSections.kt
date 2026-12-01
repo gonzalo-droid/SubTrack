@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.member
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -288,7 +289,7 @@ internal fun MemberStatsCard(view: MemberSubscriptionView, recentPayments: List<
     SectionCard(modifier = Modifier.padding(horizontal = Spacing.base)) {
         Eyebrow(text = stringResource(Res.string.member_detail_stats_section))
         Spacer(Modifier.height(Spacing.s))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(
                 stringResource(Res.string.member_detail_member_since, joinedFormatted),
                 style = SubTrackType.bodyXS,

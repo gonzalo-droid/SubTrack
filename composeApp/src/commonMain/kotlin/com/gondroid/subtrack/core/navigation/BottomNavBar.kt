@@ -136,7 +136,7 @@ fun BottomNavBar(navController: NavController) {
                             maxLines = 1,
                             // Large font scales shrink the label instead of breaking "Suscripciones"
                             autoSize = TextAutoSize.StepBased(
-                                minFontSize = 8.sp,
+                                minFontSize = 5.sp,
                                 maxFontSize = SubTrackType.monoXS.fontSize
                             )
                         )

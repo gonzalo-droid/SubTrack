@@ -1,5 +1,7 @@
 package com.gondroid.subtrack
 
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -102,6 +104,8 @@ private fun SplashScreen() {
         contentAlignment = Alignment.Center
     ) {
         Text("SubTrack.", style = SubTrackType.displayM, color = TextPrimary)
+        // Loads the emoji font now: its first use froze the first visit to the profile tab for ~300 ms on iOS
+        Text("👋", modifier = Modifier.alpha(0.01f).clearAndSetSemantics {})
     }
 }
 

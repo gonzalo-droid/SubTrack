@@ -1,5 +1,8 @@
 package com.gondroid.subtrack.feature.subscriptionlist
 
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.FlowRow
 import com.gondroid.subtrack.resources.nav_subscriptions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -182,31 +185,41 @@ private fun StatsCard(
     ) {
         StatItem(
             label = stringResource(Res.string.subscription_list_stat_total),
-            value = "${stats.totalCount}"
+            value = "${stats.totalCount}",
+            modifier = Modifier.weight(1f)
         )
         StatDivider()
         StatItem(
             label = stringResource(Res.string.subscription_list_stat_personal),
-            value = "${stats.personalCount}"
+            value = "${stats.personalCount}",
+            modifier = Modifier.weight(1f)
         )
         StatDivider()
         StatItem(
             label = stringResource(Res.string.subscription_list_stat_shared),
-            value = "${stats.sharedCount}"
+            value = "${stats.sharedCount}",
+            modifier = Modifier.weight(1f)
         )
         StatDivider()
         StatItem(
             label = stringResource(Res.string.subscription_list_stat_monthly),
-            value = "S/ ${stats.totalMonthlyAmount.roundToLong()}"
+            value = "S/ ${stats.totalMonthlyAmount.roundToLong()}",
+            modifier = Modifier.weight(1f)
         )
     }
 }
 
 @Composable
-private fun StatItem(label: String, value: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(value, style = SubTrackType.headlineS, color = TextPrimary)
-        Text(label, style = SubTrackType.monoXS, color = TextTertiary)
+private fun StatItem(label: String, value: String, modifier: Modifier = Modifier) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = modifier) {
+        Text(value, style = SubTrackType.headlineS, color = TextPrimary, maxLines = 1)
+        Text(
+            label,
+            style = SubTrackType.monoXS,
+            color = TextTertiary,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 5.sp, maxFontSize = SubTrackType.monoXS.fontSize)
+        )
     }
 }
 
@@ -225,7 +238,7 @@ private fun FilterTabs(
     selected: SubscriptionFilter,
     onSelect: (SubscriptionFilter) -> Unit
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         FilterTab(
             label = stringResource(Res.string.subscription_list_filter_all),
             selected = selected == SubscriptionFilter.ALL,
