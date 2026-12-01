@@ -27,7 +27,8 @@ Al cerrar una tarea, bórrala de aquí y anota la decisión en `DECISIONES.md` s
 ## Antes de activar una función planeada
 
 - **Pro (pagos):** PAY-01 (Play Billing + RevenueCat), PAY-03 (preguntar por el derecho `premium`), PAY-04 ("Restaurar compras"), PAY-05 (sandbox), PAY-06 (privacidad).
-- **Recordatorios (push):** PUSH-01 (FCM), PUSH-03 (canales con nombres claros), PUSH-04 (tocar la notificación abre la pantalla correcta).
+- **Recordatorios locales (opción A, elegida el 2026-12-01; sin prioridad por ahora):** programados en el teléfono, sin servidor; iOS guarda máximo 64, se reprograman al abrir. Devolver la campana de Inicio (próximos cortes y deudas), quitar el ejemplo "Carlos te pagó" del permiso y ajustar los textos legales.
+- **Recordatorios (push, opción C, más adelante):** PUSH-01 (FCM), PUSH-03 (canales con nombres claros), PUSH-04 (tocar la notificación abre la pantalla correcta).
 - **Referidos (deep links):** DL-01 (App Links verificados con `assetlinks.json` en `nekodojo.app`), DL-02 (URL → ruta testeada; una URL desconocida abre Inicio).
 
 ## Pruebas en dispositivo o consola (una sola sesión)
