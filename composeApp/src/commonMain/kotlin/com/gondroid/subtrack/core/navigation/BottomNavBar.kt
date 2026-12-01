@@ -57,6 +57,9 @@ import kotlin.reflect.KClass
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.TextAutoSize
 
+/** Without the system navigation inset; main screens leave this room under their content. */
+val BOTTOM_NAV_HEIGHT = 78.dp
+
 private data class BottomNavItem(
     val route: Route,
     val routeClass: KClass<out Route>,
@@ -78,7 +81,7 @@ fun BottomNavBar(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(BgApp.copy(alpha = 0.85f))
+            .background(BgApp)
             .drawBehind {
                 drawLine(
                     color = BorderDefault,
@@ -88,7 +91,7 @@ fun BottomNavBar(navController: NavController) {
                 )
             }
     ) {
-        Row(modifier = Modifier.fillMaxWidth().height(78.dp)) {
+        Row(modifier = Modifier.fillMaxWidth().height(BOTTOM_NAV_HEIGHT)) {
             bottomNavItems.forEach { item ->
                 val selected = currentDestination?.hasRoute(item.routeClass) == true
                 val iconColor by animateColorAsState(

@@ -1,5 +1,8 @@
 package com.gondroid.subtrack.feature.createsubscription.steps
 
+import com.gondroid.subtrack.core.util.amountInputOrNull
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.gondroid.subtrack.domain.util.formatTwoDecimals
 
 import com.gondroid.subtrack.resources.Res
@@ -135,7 +138,8 @@ fun DetailsStep(
                 .border(1.dp, BorderDefault, SubTrackShapes.l)
                 .padding(Spacing.m)
         ) {
-            Eyebrow(text = stringResource(Res.string.create_subscription_amount_label))
+            val amountLabel = stringResource(Res.string.create_subscription_amount_label)
+            Eyebrow(text = amountLabel)
             Spacer(Modifier.height(Spacing.s))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -144,11 +148,7 @@ fun DetailsStep(
                 Text("S/", style = SubTrackType.displayM, color = TextTertiary)
                 BasicTextField(
                     value = totalAmount,
-                    onValueChange = { v ->
-                        if (v.count { it == '.' } <= 1 && v.all { it.isDigit() || it == '.' }) {
-                            onAmountChange(v)
-                        }
-                    },
+                    onValueChange = { amountInputOrNull(it)?.let(onAmountChange) },
                     textStyle = SubTrackType.displayM.copy(color = TextPrimary),
                     cursorBrush = SolidColor(AccentGreen),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -161,7 +161,7 @@ fun DetailsStep(
                             inner()
                         }
                     },
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f).semantics { contentDescription = amountLabel }
                 )
             }
             // Suggested amount chip

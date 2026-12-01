@@ -9,13 +9,10 @@ import com.gondroid.subtrack.domain.usecase.subscription.GetSubscriptionStatsUse
 import com.gondroid.subtrack.domain.usecase.subscription.SearchSubscriptionsUseCase
 import com.gondroid.subtrack.domain.usecase.subscription.SubscriptionFilter
 import com.gondroid.subtrack.domain.usecase.user.GetCurrentUserUseCase
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
@@ -30,7 +27,6 @@ sealed interface SubscriptionListUiState {
     ) : SubscriptionListUiState
 }
 
-@OptIn(FlowPreview::class)
 class SubscriptionListViewModel(
     private val getAllSubscriptionsAlphabetical: GetAllSubscriptionsAlphabeticalUseCase,
     private val searchSubscriptions: SearchSubscriptionsUseCase,
@@ -43,7 +39,7 @@ class SubscriptionListViewModel(
 
     val uiState: StateFlow<SubscriptionListUiState> = combine(
         getAllSubscriptionsAlphabetical(),
-        searchQuery.debounce(250),
+        searchQuery,
         selectedFilter,
         getSubscriptionStats(),
         getCurrentUser()

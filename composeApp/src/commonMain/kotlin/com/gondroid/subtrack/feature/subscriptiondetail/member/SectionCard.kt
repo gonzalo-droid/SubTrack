@@ -1,5 +1,8 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.member
 
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.layout.imePadding
 import com.gondroid.subtrack.domain.util.formatTwoDecimals
 import com.gondroid.subtrack.resources.Res
 import com.gondroid.subtrack.resources.common_cancel
@@ -80,6 +83,7 @@ internal fun MarkAsPaidSheetContent(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .imePadding()
             .padding(Spacing.base)
             .padding(bottom = Spacing.xl)
     ) {
@@ -99,6 +103,7 @@ internal fun MarkAsPaidSheetContent(
             textStyle = SubTrackType.bodyS.copy(color = TextPrimary),
             cursorBrush = SolidColor(AccentGreen),
             singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             decorationBox = { inner ->
                 Row(
                     modifier = Modifier

@@ -1,5 +1,8 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.admin
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.ui.Modifier
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -44,7 +47,7 @@ internal fun AdminDetailSheetHost(
             dragHandle = null,
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         ) {
-            AdminDetailSheetContent(activeSheet, data, templates, viewModel, onMemberHistory)
+            Box(Modifier.imePadding()) { AdminDetailSheetContent(activeSheet, data, templates, viewModel, onMemberHistory) }
         }
     }
 }
