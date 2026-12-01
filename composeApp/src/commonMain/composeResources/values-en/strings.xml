@@ -323,7 +323,7 @@
     <string name="profile_support_section">Support</string>
     <string name="settings_title">Settings</string>
     <string name="settings_locale_value">Peru · S/ PEN</string>
-    <string name="settings_notifications_desc">Reminders for billing days and payments</string>
+    <string name="settings_notifications_desc">Permission for upcoming reminders</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_desc">Spanish or English, from your system settings</string>
     <string name="settings_data_section">Your data</string>
@@ -552,8 +552,8 @@
 
     <!-- Onboarding — Insights -->
     <string name="onboarding_insights_title">Never overpay</string>
-    <string name="onboarding_insights_desc_prefix">SubTrack detects duplicate subscriptions and </string>
-    <string name="onboarding_insights_desc_bold">shows you how much you can save.</string>
+    <string name="onboarding_insights_desc_prefix">SubTrack adds up what you pay and </string>
+    <string name="onboarding_insights_desc_bold">shows you what's due soon.</string>
     <string name="onboarding_insights_desc_suffix"></string>
     <string name="onboarding_insights_cta">Get started →</string>
     <string name="onboarding_insights_card1">You spend S/ 168.70 on subscriptions this month</string>
@@ -567,9 +567,9 @@
     <string name="onboarding_auth_terms"><![CDATA[By continuing you accept our <a href="https://nekodojo.app/en/apps/subtrack/terms">Terms of Service</a> and <a href="https://nekodojo.app/en/apps/subtrack/privacy">Privacy Policy</a>.]]></string>
 
     <!-- Onboarding — Notifications -->
-    <string name="onboarding_notif_eyebrow">Important permission</string>
-    <string name="onboarding_notif_title">Alerts before the billing day</string>
-    <string name="onboarding_notif_desc">We let you know 3 days ahead and show you who hasn't paid. No spam, just what matters.</string>
+    <string name="onboarding_notif_eyebrow">Coming soon</string>
+    <string name="onboarding_notif_title">Turn on alerts</string>
+    <string name="onboarding_notif_desc">Billing and payment reminders arrive in an upcoming version. Allow them now and you'll get them once they're ready.</string>
     <string name="onboarding_notif_cta">Turn on notifications</string>
     <string name="onboarding_notif_preview1">Netflix is due in 3 days. María and Carlos haven't paid yet</string>
     <string name="onboarding_notif_preview2">Spotify is due tomorrow · S/ 6.50</string>

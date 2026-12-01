@@ -1,6 +1,10 @@
 package com.gondroid.subtrack.core.designsystem.animation
 
-import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.StartOffset
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -24,8 +28,10 @@ fun rememberFloatOffset(delayMs: Int = 0): State<Float> {
         initialValue = 0f,
         targetValue = -8f,
         animationSpec = infiniteRepeatable(
-            animation = tween(2000, delayMillis = delayMs, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
+            animation = tween(2000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+            // A delay inside the tween would pause on every cycle
+            initialStartOffset = StartOffset(delayMs)
         ),
         label = "float_offset_$delayMs"
     )
@@ -54,8 +60,9 @@ fun rememberSparkleScale(delayMs: Int): State<Float> {
         initialValue = 0.5f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1800, delayMillis = delayMs, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
+            animation = tween(1800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+            initialStartOffset = StartOffset(delayMs)
         ),
         label = "sparkle_scale_$delayMs"
     )
@@ -68,8 +75,9 @@ fun rememberSparkleAlpha(delayMs: Int): State<Float> {
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1800, delayMillis = delayMs, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
+            animation = tween(1800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+            initialStartOffset = StartOffset(delayMs)
         ),
         label = "sparkle_alpha_$delayMs"
     )
@@ -80,3 +88,17 @@ val successPopSpec = spring<Float>(
     dampingRatio = Spring.DampingRatioMediumBouncy,
     stiffness = Spring.StiffnessMedium
 )
+
+/**
+ * 0 to 1 for the item at [index]: starts once the step has finished sliding in and never changes the
+ * layout (read it in graphicsLayer), so the items that are already visible stay still.
+ */
+@Composable
+fun rememberStaggeredEntrance(index: Int): State<Float> {
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(ONBOARDING_TRANSITION_MS + index * 120L)
+        progress.animateTo(1f, tween(350, easing = FastOutSlowInEasing))
+    }
+    return progress.asState()
+}

@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.onboarding.screens
 
+import com.gondroid.subtrack.core.designsystem.animation.rememberStaggeredEntrance
 import com.gondroid.subtrack.core.designsystem.theme.BrandWhatsAppDark
 
 import com.gondroid.subtrack.core.designsystem.theme.AccentPurpleDeep
@@ -29,30 +30,18 @@ import com.gondroid.subtrack.resources.onboarding_share_desc_suffix
 import com.gondroid.subtrack.resources.onboarding_share_title
 import com.gondroid.subtrack.resources.onboarding_value_eyebrow
 
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -78,7 +67,6 @@ import com.gondroid.subtrack.core.designsystem.theme.SubTrackType
 import com.gondroid.subtrack.core.designsystem.theme.TextPrimary
 import com.gondroid.subtrack.core.designsystem.theme.TextSecondary
 import com.gondroid.subtrack.core.designsystem.theme.TextTertiary
-import kotlinx.coroutines.delay
 
 private val MEMBER_COLORS = listOf(
     Brush.linearGradient(listOf(IllustrationCoral, IllustrationCoralDark)),
@@ -121,20 +109,6 @@ fun ValueShareScreen(
 private fun ShareVisual() {
     val arrowOffset by rememberFloatOffset(0)
 
-    // Staggered member avatars
-    val memberScales = (0..2).map { i ->
-        var scale by remember { mutableFloatStateOf(0f) }
-        LaunchedEffect(Unit) {
-            delay((100L + i * 200L))
-            scale = 1f
-        }
-        animateFloatAsState(
-            targetValue = scale,
-            animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium),
-            label = "member_scale_$i"
-        )
-    }
-
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.m)
@@ -142,9 +116,9 @@ private fun ShareVisual() {
         // WhatsApp bubble
         Box(
             modifier = Modifier
+                .shadow(16.dp, SubTrackShapes.l, spotColor = BrandWhatsApp.copy(alpha = 0.3f))
                 .clip(SubTrackShapes.l)
                 .background(Brush.linearGradient(listOf(BrandWhatsApp, BrandWhatsAppDark)))
-                .shadow(16.dp, SubTrackShapes.l, spotColor = BrandWhatsApp.copy(alpha = 0.3f))
                 .padding(horizontal = Spacing.m, vertical = Spacing.s)
         ) {
             Text(
@@ -159,13 +133,13 @@ private fun ShareVisual() {
             "↓",
             style = SubTrackType.headlineL,
             color = AccentGreen,
-            modifier = Modifier.offset { IntOffset(0, arrowOffset.dp.roundToPx()) }
+            modifier = Modifier.graphicsLayer { translationY = arrowOffset.dp.toPx() }
         )
 
         // Member avatars (staggered)
         Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
             MEMBER_INITIALS.forEachIndexed { i, initial ->
-                val scale by memberScales[i]
+                val scale by rememberStaggeredEntrance(i)
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier

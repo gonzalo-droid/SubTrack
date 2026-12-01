@@ -40,6 +40,12 @@ First version: Android and iOS from one Kotlin Multiplatform codebase.
 - Release builds signed with the upload key from `local.properties`; the build runs without `google-services.json`
 
 ### Fixed
+- The keyboard no longer covers "Continue"/"Create"; it hides by tapping outside and when changing screens
+- Search lost letters while typing; editing the payment alias had no effect
+- Percentage split could not be saved and fixed amounts could not be typed; amounts accept a comma
+- Tabs switch at once and details open without jumps or skeleton flashes
+- Onboarding motion: no jumping cards, the Apple button slides in with its screen
+- Texts no longer promise reminders or duplicate detection
 - Apple TV+, Apple Music and Crunchyroll showed each other's logos
 - The bulk reminder used the default templates instead of the user's edited ones
 - Exception text could reach the user; screens now show a generic or no-connection message

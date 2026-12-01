@@ -17,6 +17,8 @@ if [[ -n $IOS_DEVICE ]]; then
     xcrun simctl uninstall $IOS_DEVICE $APP
     xcrun simctl install $IOS_DEVICE $IOS_APP[1]
     xcrun simctl spawn $IOS_DEVICE defaults write $APP AppleLanguages -array es-PE
+    # Without this the simulator hides the on-screen keyboard and the flows cannot see what it covers
+    xcrun simctl spawn $IOS_DEVICE defaults write com.apple.keyboard.preferences AutomaticMinimizationEnabled -bool false
   }
 else
   device=(--device $(adb get-serialno))   # with a simulator also booted, Maestro could pick it
@@ -24,6 +26,11 @@ else
     adb shell pm clear $APP >/dev/null
     adb shell cmd locale set-app-locales $APP --locales es-PE
   }
+fi
+
+# Rules: no coordinates (false greens) and no hideKeyboard (a person has no such button)
+if grep -nE "^[^#]*(point:|hideKeyboard)" *.yaml common/*.yaml; then
+  echo "Flows must not use point: or hideKeyboard"; exit 1
 fi
 
 failed=0

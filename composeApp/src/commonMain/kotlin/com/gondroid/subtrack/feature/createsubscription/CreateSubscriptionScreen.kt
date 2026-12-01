@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.createsubscription
 
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.ExperimentalComposeUiApi
 import com.gondroid.subtrack.platform.notificationsNeedPermission
 import com.gondroid.subtrack.resources.Res
@@ -72,6 +73,7 @@ fun CreateSubscriptionScreen(
     val totalSteps by viewModel.totalSteps.collectAsStateWithLifecycle()
     val stepIndex by viewModel.currentStepIndex.collectAsStateWithLifecycle()
 
+    val focusManager = LocalFocusManager.current
     var showCancelDialog by remember { mutableStateOf(false) }
 
     val messenger = LocalSnackbarMessenger.current
@@ -232,7 +234,10 @@ fun CreateSubscriptionScreen(
             amountDisplay = if (form.totalAmount.isNotBlank()) "S/ ${form.totalAmount}" else null,
             serviceDisplay = form.resolvedServiceName.ifBlank { null },
             isFirstStep = !hasPreviousStep,
-            onNext = viewModel::nextStep,
+            onNext = {
+                focusManager.clearFocus()
+                viewModel.nextStep()
+            },
             onBack = goBack
         )
     }

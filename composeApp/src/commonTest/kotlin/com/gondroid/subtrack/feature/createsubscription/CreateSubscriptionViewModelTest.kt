@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.createsubscription
 
+import com.gondroid.subtrack.domain.model.enums.SplitType
 import kotlinx.coroutines.cancel
 
 import androidx.lifecycle.viewModelScope
@@ -112,5 +113,20 @@ class CreateSubscriptionViewModelTest {
         val vm = viewModel()
         vm.selectService(spotifyFamily)
         assertEquals(true, vm.formState.value.isShared)
+    }
+
+    @Test fun theProposedPercentageSplitIsValid() = runTest(dispatcher) {
+        val vm = viewModel()
+        vm.selectService(spotifyFamily)
+        vm.updateAmount("26.90")
+        vm.nextStep()
+        vm.nextStep()
+        vm.nextStep()
+        vm.addMember(WizardMemberData(name = "Lucia", phone = "987654321"))
+        vm.nextStep()
+        assertEquals(WizardStep.SPLIT, vm.currentStep.value)
+        vm.selectSplitType(SplitType.PERCENTAGE) // half for Lucia: the rest is mine
+        dispatcher.scheduler.advanceUntilIdle()
+        assertEquals(true, vm.isCurrentStepValid.value)
     }
 }

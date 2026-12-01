@@ -335,7 +335,7 @@
     <string name="profile_support_section">Soporte</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_locale_value">Perú · S/ PEN</string>
-    <string name="settings_notifications_desc">Recordatorios de cortes y pagos</string>
+    <string name="settings_notifications_desc">Permiso para los próximos recordatorios</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_language_desc">Español o inglés, desde los ajustes del sistema</string>
     <string name="settings_data_section">Tus datos</string>
@@ -569,8 +569,8 @@
 
     <!-- Onboarding — Insights -->
     <string name="onboarding_insights_title">Nunca pagues de más</string>
-    <string name="onboarding_insights_desc_prefix">SubTrack detecta suscripciones duplicadas y </string>
-    <string name="onboarding_insights_desc_bold">te muestra cuánto puedes ahorrar.</string>
+    <string name="onboarding_insights_desc_prefix">SubTrack suma lo que pagas y </string>
+    <string name="onboarding_insights_desc_bold">te muestra qué vence pronto.</string>
     <string name="onboarding_insights_desc_suffix"></string>
     <string name="onboarding_insights_cta">Empezar →</string>
     <string name="onboarding_insights_card1">Gastas S/ 168.70 en suscripciones este mes</string>
@@ -584,9 +584,9 @@
     <string name="onboarding_auth_terms"><![CDATA[Al continuar aceptas nuestros <a href="https://nekodojo.app/apps/subtrack/terms">Términos de servicio</a> y <a href="https://nekodojo.app/apps/subtrack/privacy">Política de privacidad</a>.]]></string>
 
     <!-- Onboarding — Notifications -->
-    <string name="onboarding_notif_eyebrow">Permiso importante</string>
-    <string name="onboarding_notif_title">Avisos antes del corte</string>
-    <string name="onboarding_notif_desc">Te avisamos 3 días antes y te mostramos quién no ha pagado. Sin spam, solo lo importante.</string>
+    <string name="onboarding_notif_eyebrow">Próximamente</string>
+    <string name="onboarding_notif_title">Activa los avisos</string>
+    <string name="onboarding_notif_desc">Los recordatorios de cortes y pagos llegan en una próxima versión. Da el permiso ahora y los recibirás cuando estén listos.</string>
     <string name="onboarding_notif_cta">Activar notificaciones</string>
     <string name="onboarding_notif_preview1">Netflix vence en 3 días. María y Carlos aún no pagan</string>
     <string name="onboarding_notif_preview2">Spotify vence mañana · S/ 6.50</string>

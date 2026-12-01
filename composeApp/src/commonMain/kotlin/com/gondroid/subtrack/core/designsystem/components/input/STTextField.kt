@@ -1,5 +1,8 @@
 package com.gondroid.subtrack.core.designsystem.components.input
 
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -60,6 +63,7 @@ fun STTextField(
     errorMessage: String? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val focusManager = LocalFocusManager.current
     val isFocused by interactionSource.collectIsFocusedAsState()
 
     val borderColor by animateColorAsState(
@@ -86,7 +90,8 @@ fun STTextField(
             singleLine = true,
             textStyle = SubTrackType.bodyL.copy(color = TextPrimary),
             cursorBrush = SolidColor(TextPrimary),
-            keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
             interactionSource = interactionSource
         ) { innerTextField ->
             Row(

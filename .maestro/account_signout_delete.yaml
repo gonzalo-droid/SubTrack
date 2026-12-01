@@ -5,7 +5,7 @@ appId: com.gondroid.subtrack
 - runFlow: common/fresh_start.yaml
 - tapOn: "Perfil"
 - scrollUntilVisible:
-    element: "Cerrar sesión"
+    element: "v.* build .*"      # lo último de la pantalla: así la fila no queda detrás de la barra inferior
 - tapOn: "Cerrar sesión"
 - assertVisible: "¿Cerrar sesión?"
 - tapOn:                         # el botón del diálogo; en iOS la fila de atrás sigue en el árbol

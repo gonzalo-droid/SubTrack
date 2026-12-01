@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.feature.profile.editprofile
 
+import com.gondroid.subtrack.domain.model.SignInProvider
+import com.gondroid.subtrack.domain.usecase.auth.GetSignInProviderUseCase
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gondroid.subtrack.domain.model.User
@@ -15,11 +17,12 @@ import kotlinx.coroutines.launch
 
 class EditProfileViewModel(
     private val getCurrentUser: GetCurrentUserUseCase,
-    private val updateUser: UpdateUserUseCase
+    private val updateUser: UpdateUserUseCase,
+    getSignInProvider: GetSignInProviderUseCase
 ) : ViewModel() {
 
-    // TODO: [fase-2] read the provider from Firebase Auth; Android signs in with Google only
-    private val authProvider = AuthProvider.GOOGLE
+    private val authProvider =
+        if (getSignInProvider() == SignInProvider.APPLE) AuthProvider.APPLE else AuthProvider.GOOGLE
 
     private val _events = MutableSharedFlow<EditProfileEvent>()
     val events = _events.asSharedFlow()

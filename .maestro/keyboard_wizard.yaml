@@ -1,0 +1,21 @@
+# Teclado en el asistente: escribir el monto a mano (sin "Usar sugerido") y avanzar sin cerrar el
+# teclado con ayuda de Maestro (nada de hideKeyboard): debe poder hacerlo una persona.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Crear suscripción"
+- tapOn: "Spotify"
+- tapOn: "Continuar"
+- assertVisible: "¿Quién paga Spotify?"
+- tapOn: "Continuar"
+- assertVisible: "3/5"
+- tapOn: "0.00"                       # campo del monto
+- inputText: "45"
+- assertVisible: ".*45"                # si el toque no cayó en el campo, aquí falla en vez de dar un falso verde
+- waitForAnimationToEnd               # el teclado termina de subir, como cuando escribe una persona
+- tapOn:
+    text: "Continuar"
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "4/5"                    # falla si el teclado tapa "Continuar"
+    timeout: 5000

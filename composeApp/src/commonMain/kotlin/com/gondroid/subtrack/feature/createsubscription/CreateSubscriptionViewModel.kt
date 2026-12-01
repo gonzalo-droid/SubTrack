@@ -26,7 +26,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 import com.gondroid.subtrack.domain.usecase.subscription.GetSubscriptionDetailUseCase
 import com.gondroid.subtrack.domain.usecase.subscription.UpdateSubscriptionDetailsUseCase
 import com.gondroid.subtrack.core.preferences.UserPreferences
@@ -94,7 +93,7 @@ class CreateSubscriptionViewModel(
                         SplitType.EQUAL -> true
                         SplitType.PERCENTAGE -> {
                             val sum = form.memberShares.values.sum()
-                            abs(sum - 100.0) < 0.5
+                            sum <= 100.5 // the admin pays the rest
                         }
                         SplitType.FIXED -> {
                             val sum = form.memberShares.values.sum()

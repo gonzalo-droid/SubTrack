@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.feature.onboarding.screens
 
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 import com.gondroid.subtrack.core.designsystem.theme.BrandGoogleText
 
 import com.gondroid.subtrack.resources.common_error_offline
@@ -18,7 +20,6 @@ import com.gondroid.subtrack.resources.onboarding_auth_title
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -57,10 +58,7 @@ import com.gondroid.subtrack.core.designsystem.animation.rememberRotation
 import com.gondroid.subtrack.core.designsystem.icons.CustomIcons
 import com.gondroid.subtrack.core.designsystem.theme.AccentBlue
 import com.gondroid.subtrack.core.designsystem.theme.AccentGreen
-import com.gondroid.subtrack.core.designsystem.theme.BorderDefault
 import com.gondroid.subtrack.core.designsystem.theme.BgPage
-import com.gondroid.subtrack.core.designsystem.theme.BgSurface
-import com.gondroid.subtrack.core.designsystem.theme.BgSurfaceEl
 import com.gondroid.subtrack.core.designsystem.theme.Spacing
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackShapes
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackTheme
@@ -93,11 +91,13 @@ fun AuthOnboardingScreen(
 
         // Logo
         Text(
-            buildString { append("SubTrack") },
+            buildAnnotatedString {
+                append("SubTrack")
+                withStyle(SpanStyle(color = AccentGreen)) { append(".") }
+            },
             style = SubTrackType.displayM,
             color = TextPrimary
         )
-        Text(".", style = SubTrackType.displayM, color = AccentGreen)
 
         Spacer(Modifier.weight(1f))
 
@@ -157,7 +157,8 @@ fun AuthOnboardingScreen(
         }
 
         appleButton?.let { button ->
-            button(Modifier.fillMaxWidth().height(AUTH_BUTTON_HEIGHT))
+            // The native view shows up a few frames late: this backing keeps its place during the slide
+            button(Modifier.fillMaxWidth().height(AUTH_BUTTON_HEIGHT).clip(SubTrackShapes.l).background(Color.White))
             Spacer(Modifier.height(Spacing.s))
         }
 

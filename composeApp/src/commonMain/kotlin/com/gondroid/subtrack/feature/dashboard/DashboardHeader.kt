@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.dashboard
 
+import androidx.compose.foundation.layout.BoxWithConstraints
 import com.gondroid.subtrack.resources.month_names
 import com.gondroid.subtrack.resources.weekday_names
 import org.jetbrains.compose.resources.stringArrayResource
@@ -240,7 +241,16 @@ internal fun TotalSummaryRow(
     modifier: Modifier = Modifier
 ) {
     val largeFont = LocalDensity.current.fontScale >= LARGE_FONT_SCALE
-    SurfaceCard(modifier = modifier) {
+    BoxWithConstraints(modifier) {
+        // Both amounts don't fit side by side on narrow phones (iPhone SE)
+        val twoLines = largeFont || maxWidth < 360.dp
+        TotalSummaryCard(totalAmount, netAmount, twoLines)
+    }
+}
+
+@Composable
+private fun TotalSummaryCard(totalAmount: Double, netAmount: Double, twoLines: Boolean) {
+    SurfaceCard(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -259,7 +269,7 @@ internal fun TotalSummaryRow(
             )
             Spacer(Modifier.weight(1f))
             AmountDisplay(amount = totalAmount, size = AmountSize.SMALL)
-            if (!largeFont) {
+            if (!twoLines) {
                 Spacer(Modifier.width(Spacing.s))
                 HorizontalDivider(
                     modifier = Modifier
@@ -271,7 +281,7 @@ internal fun TotalSummaryRow(
                 NetAmount(netAmount)
             }
         }
-        if (largeFont) {
+        if (twoLines) {
             Spacer(Modifier.height(Spacing.s))
             Row(
                 modifier = Modifier.fillMaxWidth(),

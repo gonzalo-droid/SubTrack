@@ -1,0 +1,22 @@
+# Alias de cobro: cambiar el número de Yape y verlo en Perfil.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Perfil"
+- tapOn:
+    text: "Editar"
+    below: "Gonzalo Meza"
+    index: 1                            # 0 es el de los datos personales
+- extendedWaitUntil:
+    visible: "Guardar"
+    timeout: 5000
+- tapOn:
+    text: "987.?654.?321"
+    index: 0
+- waitForAnimationToEnd
+- eraseText: 15
+- inputText: "911222333"
+- tapOn: "Guardar"
+- extendedWaitUntil:
+    visible: "911.?222.?333"
+    timeout: 8000

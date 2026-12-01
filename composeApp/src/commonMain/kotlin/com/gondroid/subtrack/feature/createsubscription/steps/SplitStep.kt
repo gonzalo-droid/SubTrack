@@ -1,5 +1,12 @@
 package com.gondroid.subtrack.feature.createsubscription.steps
 
+import com.gondroid.subtrack.core.util.amountInputOrNull
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.gondroid.subtrack.core.util.asMoney
 
 import kotlin.math.roundToInt
@@ -234,18 +241,23 @@ fun SplitStep(
                                     .padding(horizontal = Spacing.s, vertical = Spacing.xs)
                             ) {
                                 Text("S/ ", style = SubTrackType.monoXS, color = TextTertiary)
+                                // Own text while typing: formatting every key ("4" -> "4.00") made amounts impossible to write
+                                var text by rememberSaveable(member.id) {
+                                    mutableStateOf(if (amount == 0.0) "" else formatTwoDecimals(amount))
+                                }
                                 BasicTextField(
-                                    value = if (amount == 0.0) "" else formatTwoDecimals(amount),
-                                    onValueChange = { v ->
-                                        val d = v.toDoubleOrNull()
-                                        if (d != null) onUpdateMemberShare(member.id, d)
-                                        else if (v.isEmpty()) onUpdateMemberShare(member.id, 0.0)
+                                    value = text,
+                                    onValueChange = { typed ->
+                                        amountInputOrNull(typed)?.let {
+                                            text = it
+                                            onUpdateMemberShare(member.id, it.toDoubleOrNull() ?: 0.0)
+                                        }
                                     },
                                     textStyle = SubTrackType.monoXS.copy(color = TextPrimary),
                                     cursorBrush = SolidColor(AccentGreen),
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                                     singleLine = true,
-                                    modifier = Modifier.width(60.dp)
+                                    modifier = Modifier.width(60.dp).semantics { contentDescription = member.name }
                                 )
                             }
                         }

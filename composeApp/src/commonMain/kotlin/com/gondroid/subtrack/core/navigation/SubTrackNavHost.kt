@@ -1,5 +1,17 @@
 package com.gondroid.subtrack.core.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.padding
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import org.koin.compose.viewmodel.koinViewModel
 
 import com.gondroid.subtrack.AppStateViewModel
@@ -26,6 +38,17 @@ import androidx.compose.runtime.LaunchedEffect
 import com.gondroid.subtrack.feature.subscriptiondetail.history.MemberHistoryScreen
 import com.gondroid.subtrack.feature.profile.settings.SettingsScreen
 
+const val NAV_TRANSITION_MS = 220
+
+internal fun NavDestination?.isMainRoute(): Boolean =
+    this?.hasRoute(Route.Dashboard::class) == true ||
+    this?.hasRoute(Route.SubscriptionList::class) == true ||
+    this?.hasRoute(Route.People::class) == true ||
+    this?.hasRoute(Route.Profile::class) == true
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs() =
+    initialState.destination.isMainRoute() && targetState.destination.isMainRoute()
+
 @Composable
 fun SubTrackNavHost(
     navController: NavHostController,
@@ -35,11 +58,27 @@ fun SubTrackNavHost(
     onPendingRouteOpened: () -> Unit = {}
 ) {
     val appState: AppStateViewModel = koinViewModel()
-    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
-
+    // Tabs switch at once; detail screens slide over a short distance. The defaults differ per platform
+    // (iOS slides the tabs too, Android cross-fades for 700 ms).
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        modifier = modifier,
+        enterTransition = {
+            if (betweenTabs()) EnterTransition.None
+            else slideInHorizontally(tween(NAV_TRANSITION_MS)) { it / 4 } + fadeIn(tween(NAV_TRANSITION_MS))
+        },
+        exitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(NAV_TRANSITION_MS)) },
+        popEnterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(NAV_TRANSITION_MS)) },
+        popExitTransition = {
+            if (betweenTabs()) ExitTransition.None
+            else slideOutHorizontally(tween(NAV_TRANSITION_MS)) { it / 4 } + fadeOut(tween(NAV_TRANSITION_MS))
+        }
+    ) {
 
         composable<Route.Dashboard> {
             DashboardScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
                 onNavigateToCreate = { navController.navigate(Route.CreateSubscription()) },
                 onNavigateToNotifications = { /* TODO: [fase-futura] */ },
@@ -49,6 +88,7 @@ fun SubTrackNavHost(
 
         composable<Route.SubscriptionList> {
             SubscriptionListScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
                 onCreateSubscription = { navController.navigate(Route.CreateSubscription()) }
             )
@@ -56,12 +96,14 @@ fun SubTrackNavHost(
 
         composable<Route.People> {
             PeopleScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) }
             )
         }
 
         composable<Route.Profile> {
             ProfileScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToTemplates = { navController.navigate(Route.Templates) },
                 onNavigateToReferral = { navController.navigate(Route.Referral) },
                 onNavigateToAliasEdit = { navController.navigate(Route.AliasEdit) },

@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.onboarding.screens
 
+import androidx.compose.ui.graphics.graphicsLayer
 import com.gondroid.subtrack.core.designsystem.theme.BrandSpotify
 
 import com.gondroid.subtrack.core.designsystem.theme.BrandOpenAI
@@ -18,19 +19,16 @@ import com.gondroid.subtrack.resources.onboarding_tracker_desc_suffix
 import com.gondroid.subtrack.resources.onboarding_tracker_title
 import com.gondroid.subtrack.resources.onboarding_value_eyebrow
 
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
@@ -59,7 +57,6 @@ import com.gondroid.subtrack.core.designsystem.theme.SubTrackShapes
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackTheme
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackType
 import com.gondroid.subtrack.core.designsystem.theme.TextPrimary
-import com.gondroid.subtrack.core.designsystem.theme.TextSecondary
 import com.gondroid.subtrack.core.designsystem.theme.TextTertiary
 
 private data class OrbitCard(
@@ -136,7 +133,9 @@ private fun TrackerVisual() {
             val floatY by rememberFloatOffset(card.delayMs)
             OrbitServiceCard(
                 card = card,
-                modifier = Modifier.offset { IntOffset(positions[i].first.roundToPx(), (positions[i].second + floatY.dp).roundToPx()) }
+                modifier = Modifier
+                    .offset(positions[i].first, positions[i].second)
+                    .graphicsLayer { translationY = floatY.dp.toPx() }
             )
         }
     }

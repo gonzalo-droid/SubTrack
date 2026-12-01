@@ -1,0 +1,26 @@
+# Tocar fuera del campo oculta el teclado: los días, bajo el teclado, vuelven a poder tocarse.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Crear suscripción"
+- tapOn: "Netflix"
+- tapOn: "Continuar"
+- tapOn: "Solo yo"
+- tapOn: "Continuar"
+- assertVisible: "3/3"
+- tapOn: "0.00"                       # campo del monto
+- inputText: "45"
+- assertVisible: ".*45"                # si el toque no cayó en el campo, aquí falla en vez de dar un falso verde
+- tapOn: "Monto y fecha"              # fuera del campo
+- scrollUntilVisible:
+    element: "28"
+    centerElement: true
+- tapOn: "28"
+- scrollUntilVisible:
+    element: "Próximo cobro: 28 de .*"
+- tapOn:
+    text: "Guardar.*|Crear.*"
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "Saltar por ahora|.*creada.*|Más opciones"
+    timeout: 8000

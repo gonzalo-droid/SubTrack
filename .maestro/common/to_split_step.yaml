@@ -1,0 +1,19 @@
+# Asistente hasta el paso de división, con Spotify y un miembro.
+appId: com.gondroid.subtrack
+---
+- tapOn: "Crear suscripción"
+- tapOn: "Spotify"
+- tapOn: "Continuar"
+- tapOn: "Continuar"
+- tapOn: "Usar sugerido.*"
+- tapOn: "Continuar"
+- tapOn: "+ Agregar miembro"
+- tapOn: "Ej. María García"
+- waitForAnimationToEnd
+- inputText: "Lucia Torres"
+- tapOn: "+51 9XX XXX XXX"
+- inputText: "987654321"
+- waitForAnimationToEnd               # la hoja sube con el teclado
+- tapOn: "Agregar"
+- tapOn: "Continuar"
+- assertVisible: "Partes iguales"

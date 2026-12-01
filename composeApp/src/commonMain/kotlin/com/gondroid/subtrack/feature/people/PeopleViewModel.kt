@@ -5,12 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.gondroid.subtrack.domain.model.PersonSummary
 import com.gondroid.subtrack.domain.usecase.member.GetAllPeopleWithSubscriptionsUseCase
 import com.gondroid.subtrack.domain.usecase.member.GetMyDebtsUseCase
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
@@ -29,7 +27,6 @@ sealed interface PeopleUiState {
     ) : PeopleUiState
 }
 
-@OptIn(FlowPreview::class)
 class PeopleViewModel(
     getAllPeopleWithSubscriptions: GetAllPeopleWithSubscriptionsUseCase,
     getMyDebts: GetMyDebtsUseCase
@@ -44,7 +41,7 @@ class PeopleViewModel(
     val uiState: StateFlow<PeopleUiState> = combine(
         lists,
         tab,
-        searchQuery.debounce(250),
+        searchQuery,
         selectedPerson
     ) { (owedToMe, iOwe), currentTab, query, selected ->
         val people = if (currentTab == PeopleTab.OWED_TO_ME) owedToMe else iOwe

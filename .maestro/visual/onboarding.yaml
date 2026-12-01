@@ -1,0 +1,10 @@
+# Recorrido del onboarding (también sirve con la build Release: no llega a iniciar sesión).
+appId: com.gondroid.subtrack
+---
+- launchApp
+- extendedWaitUntil: { visible: "Siguiente.*", timeout: 60000 }
+- tapOn: "Siguiente.*"
+- tapOn: "Siguiente.*"
+- tapOn: "Empezar.*"
+- extendedWaitUntil: { visible: "Continuar con Google", timeout: 10000 }
+- takeScreenshot: ${OUT}/11_crea_tu_cuenta
