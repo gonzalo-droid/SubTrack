@@ -10,6 +10,8 @@ appId: com.gondroid.subtrack
 - tapOn: "Ej. Amigable"
 - waitForAnimationToEnd
 - inputText: "Cordial"
+- scrollUntilVisible:           # en el iPhone SE el teclado lo tapa
+    element: "Escribe tu mensaje aquí…"
 - tapOn: "Escribe tu mensaje aquí…"
 - waitForAnimationToEnd
 - inputText: "Hola, te recuerdo el pago de este mes"
