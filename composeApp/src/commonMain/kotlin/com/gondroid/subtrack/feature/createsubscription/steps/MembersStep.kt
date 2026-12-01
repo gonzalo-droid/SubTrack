@@ -86,7 +86,7 @@ fun MembersStep(
         ModalBottomSheet(
             onDismissRequest = { showAddSheet = false },
             sheetState = sheetState,
-            containerColor = Color.Transparent,
+            containerColor = BgSheet,
             dragHandle = null,
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         ) {

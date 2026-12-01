@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.profile.templates
 
+import com.gondroid.subtrack.core.designsystem.theme.BgSheet
 import com.gondroid.subtrack.resources.Res
 import com.gondroid.subtrack.resources.cd_new_template
 import com.gondroid.subtrack.resources.common_back
@@ -45,7 +46,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -115,7 +115,7 @@ fun TemplatesScreen(
         ModalBottomSheet(
             onDismissRequest = viewModel::closeActions,
             sheetState = sheetState,
-            containerColor = Color.Transparent,
+            containerColor = BgSheet,
             dragHandle = null,
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         ) {

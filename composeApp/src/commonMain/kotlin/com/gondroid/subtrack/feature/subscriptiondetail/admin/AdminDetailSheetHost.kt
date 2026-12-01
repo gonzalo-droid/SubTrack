@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.admin
 
+import com.gondroid.subtrack.core.designsystem.theme.BgSheet
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.ui.Modifier
@@ -8,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.gondroid.subtrack.core.designsystem.components.feedback.LocalSnackbarMessenger
 import com.gondroid.subtrack.core.util.WhatsAppHelper
@@ -43,7 +43,7 @@ internal fun AdminDetailSheetHost(
         ModalBottomSheet(
             onDismissRequest = viewModel::closeSheet,
             sheetState = sheetState,
-            containerColor = Color.Transparent,
+            containerColor = BgSheet,
             dragHandle = null,
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         ) {
