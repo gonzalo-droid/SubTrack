@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.subscriptiondetail
 
+import com.gondroid.subtrack.core.designsystem.components.indicators.DelayedLoading
 import com.gondroid.subtrack.resources.common_loading
 
 import com.gondroid.subtrack.resources.Res
@@ -38,8 +39,10 @@ fun SubscriptionDetailScreen(
     val uiState by vm.uiState.collectAsStateWithLifecycle()
 
     when (val state = uiState) {
-        is SubscriptionDetailUiState.Loading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(stringResource(Res.string.common_loading), style = SubTrackType.bodyM, color = TextSecondary)
+        is SubscriptionDetailUiState.Loading -> DelayedLoading {
+            Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(stringResource(Res.string.common_loading), style = SubTrackType.bodyM, color = TextSecondary)
+            }
         }
         is SubscriptionDetailUiState.Admin -> AdminDetailScreen(
             subscriptionId = state.subscriptionId,

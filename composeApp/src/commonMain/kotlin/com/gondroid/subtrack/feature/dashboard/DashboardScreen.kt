@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.dashboard
 
+import com.gondroid.subtrack.core.designsystem.components.indicators.DelayedLoading
 import com.gondroid.subtrack.platform.ExternalActions
 import org.koin.compose.koinInject
 import kotlinx.datetime.LocalDate
@@ -66,7 +67,7 @@ fun DashboardScreen(
     val messenger = LocalSnackbarMessenger.current
 
     when (val state = uiState) {
-        is DashboardUiState.Loading -> DashboardSkeleton(modifier = modifier.fillMaxSize())
+        is DashboardUiState.Loading -> DelayedLoading { DashboardSkeleton(modifier = modifier.fillMaxSize()) }
         is DashboardUiState.Empty -> DashboardEmptyState(
             onCreateSubscription = onNavigateToCreate,
             modifier = modifier.fillMaxSize()

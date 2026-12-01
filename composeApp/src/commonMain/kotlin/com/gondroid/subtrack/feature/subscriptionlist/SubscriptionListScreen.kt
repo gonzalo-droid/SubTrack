@@ -1,5 +1,8 @@
 package com.gondroid.subtrack.feature.subscriptionlist
 
+import com.gondroid.subtrack.resources.nav_subscriptions
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import kotlin.math.roundToLong
 
 import com.gondroid.subtrack.resources.Res
@@ -85,6 +88,17 @@ fun SubscriptionListScreen(
                     verticalArrangement = Arrangement.spacedBy(Spacing.s),
                     modifier = Modifier.fillMaxSize()
                 ) {
+                    item {
+                        Text(
+                            text = stringResource(Res.string.nav_subscriptions),
+                            style = SubTrackType.headlineL,
+                            color = TextPrimary,
+                            modifier = Modifier
+                                .padding(horizontal = Spacing.base)
+                                .padding(top = Spacing.l)
+                                .semantics { heading() }
+                        )
+                    }
                     item {
                         StatsCard(stats = state.stats, modifier = Modifier.padding(horizontal = Spacing.base, vertical = Spacing.m))
                     }

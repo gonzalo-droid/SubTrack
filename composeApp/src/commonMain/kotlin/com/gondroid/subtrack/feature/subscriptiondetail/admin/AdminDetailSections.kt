@@ -168,11 +168,13 @@ private fun MembersHeader(data: AdminDetailData, onAddMember: () -> Unit) {
             color = TextPrimary
         )
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // "each" only makes sense when everyone pays the same
+            val share = data.activeMembers.map { it.shareAmount }.distinct().singleOrNull()
             Text(
-                text = stringResource(
+                text = if (share == null) "${data.activeMembers.size}" else stringResource(
                     Res.string.subscription_detail_members_count,
                     data.activeMembers.size,
-                    formatTwoDecimals(data.subscription.totalAmount / (data.activeMembers.size + 1))
+                    formatTwoDecimals(share)
                 ),
                 style = SubTrackType.monoXS,
                 color = TextTertiary

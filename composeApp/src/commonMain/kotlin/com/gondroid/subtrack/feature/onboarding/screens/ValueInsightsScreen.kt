@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.feature.onboarding.screens
 
+import com.gondroid.subtrack.core.designsystem.animation.rememberStaggeredEntrance
+import androidx.compose.ui.graphics.graphicsLayer
 import org.jetbrains.compose.resources.StringResource
 
 import com.gondroid.subtrack.resources.Res
@@ -13,10 +15,6 @@ import com.gondroid.subtrack.resources.onboarding_insights_desc_suffix
 import com.gondroid.subtrack.resources.onboarding_insights_title
 import com.gondroid.subtrack.resources.onboarding_value_eyebrow
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -33,11 +31,7 @@ import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,7 +58,6 @@ import com.gondroid.subtrack.core.designsystem.theme.SubTrackTheme
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackType
 import com.gondroid.subtrack.core.designsystem.theme.TextPrimary
 import com.gondroid.subtrack.core.designsystem.theme.TextSecondary
-import kotlinx.coroutines.delay
 
 private data class InsightCard(
     val icon: ImageVector,
@@ -72,8 +65,7 @@ private data class InsightCard(
     val iconTint: Color,
     val textRes: StringResource,
     val amount: String,
-    val amountColor: Color,
-    val delayMs: Long
+    val amountColor: Color
 )
 
 @Composable
@@ -110,41 +102,32 @@ fun ValueInsightsScreen(
 @Composable
 private fun InsightsVisual() {
     val cards = listOf(
-        InsightCard(Icons.Outlined.KeyboardArrowUp, AccentRedBg, AccentRed, Res.string.onboarding_insights_card1, "S/ 168.70", AccentRed, 100L),
-        InsightCard(Icons.Outlined.Warning, AccentAmberBg, AccentAmber, Res.string.onboarding_insights_card2, "S/ 54.90", AccentAmber, 300L),
-        InsightCard(Icons.Outlined.Check, AccentGreenBg, AccentGreen, Res.string.onboarding_insights_card3, "S/ 41.18", AccentGreen, 500L),
+        InsightCard(Icons.Outlined.KeyboardArrowUp, AccentRedBg, AccentRed, Res.string.onboarding_insights_card1, "S/ 168.70", AccentRed),
+        InsightCard(Icons.Outlined.Warning, AccentAmberBg, AccentAmber, Res.string.onboarding_insights_card2, "S/ 54.90", AccentAmber),
+        InsightCard(Icons.Outlined.Check, AccentGreenBg, AccentGreen, Res.string.onboarding_insights_card3, "S/ 41.18", AccentGreen),
     )
-
-    val visible = remember { mutableStateOf(List(cards.size) { false }) }
-    LaunchedEffect(Unit) {
-        cards.forEachIndexed { i, card ->
-            delay(card.delayMs)
-            visible.value = visible.value.toMutableList().also { it[i] = true }
-        }
-    }
 
     Column(
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         modifier = Modifier.padding(horizontal = Spacing.s)
     ) {
         cards.forEachIndexed { i, card ->
-            AnimatedVisibility(
-                visible = visible.value[i],
-                enter = slideInVertically(
-                    initialOffsetY = { 20 },
-                    animationSpec = tween(400)
-                ) + fadeIn(tween(400))
-            ) {
-                InsightAlertCard(card = card)
-            }
+            val entrance by rememberStaggeredEntrance(i)
+            InsightAlertCard(
+                card = card,
+                modifier = Modifier.graphicsLayer {
+                    alpha = entrance
+                    translationY = (1f - entrance) * 20.dp.toPx()
+                }
+            )
         }
     }
 }
 
 @Composable
-private fun InsightAlertCard(card: InsightCard) {
+private fun InsightAlertCard(card: InsightCard, modifier: Modifier = Modifier) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .clip(SubTrackShapes.l)
             .background(BgSurface)
             .border(1.dp, BorderDefault, SubTrackShapes.l)

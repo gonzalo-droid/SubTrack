@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.feature.onboarding.screens
 
+import com.gondroid.subtrack.core.designsystem.animation.rememberStaggeredEntrance
+import androidx.compose.ui.graphics.graphicsLayer
 import com.gondroid.subtrack.resources.onboarding_notif_preview_time
 
 import com.gondroid.subtrack.platform.rememberNotificationPermissionRequest
@@ -16,10 +18,6 @@ import com.gondroid.subtrack.resources.onboarding_notif_preview3
 import com.gondroid.subtrack.resources.onboarding_notif_title
 import com.gondroid.subtrack.resources.onboarding_skip_for_now
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,21 +29,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,8 +54,6 @@ import com.gondroid.subtrack.core.designsystem.components.indicators.ProgressDot
 import com.gondroid.subtrack.core.designsystem.theme.AccentAmber
 import com.gondroid.subtrack.core.designsystem.theme.AccentGreen
 import com.gondroid.subtrack.core.designsystem.theme.BgPage
-import com.gondroid.subtrack.core.designsystem.theme.BgSurface
-import com.gondroid.subtrack.core.designsystem.theme.BorderDefault
 import com.gondroid.subtrack.core.designsystem.theme.BorderStrong
 import com.gondroid.subtrack.core.designsystem.theme.Spacing
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackShapes
@@ -72,14 +62,13 @@ import com.gondroid.subtrack.core.designsystem.theme.SubTrackType
 import com.gondroid.subtrack.core.designsystem.theme.TextPrimary
 import com.gondroid.subtrack.core.designsystem.theme.TextSecondary
 import com.gondroid.subtrack.core.designsystem.theme.TextTertiary
-import kotlinx.coroutines.delay
 
-private data class NotifPreview(val textRes: StringResource, val scale: Float, val alpha: Float, val delayMs: Long)
+private data class NotifPreview(val textRes: StringResource, val alpha: Float)
 
 private val NOTIF_PREVIEWS = listOf(
-    NotifPreview(Res.string.onboarding_notif_preview1, 1f, 1f, 200L),
-    NotifPreview(Res.string.onboarding_notif_preview2, 0.96f, 0.7f, 400L),
-    NotifPreview(Res.string.onboarding_notif_preview3, 0.92f, 0.4f, 600L),
+    NotifPreview(Res.string.onboarding_notif_preview1, 1f),
+    NotifPreview(Res.string.onboarding_notif_preview2, 0.7f),
+    NotifPreview(Res.string.onboarding_notif_preview3, 0.4f),
 )
 
 @Composable
@@ -165,39 +154,28 @@ fun NotificationsPermissionScreen(
 
 @Composable
 private fun NotifPreviewStack() {
-    val visibleStates = remember { mutableStateOf(List(NOTIF_PREVIEWS.size) { false }) }
-    LaunchedEffect(Unit) {
-        NOTIF_PREVIEWS.forEachIndexed { i, preview ->
-            delay(preview.delayMs)
-            visibleStates.value = visibleStates.value.toMutableList().also { it[i] = true }
-        }
-    }
-
     Column(
         modifier = Modifier.padding(horizontal = Spacing.s),
-        verticalArrangement = Arrangement.spacedBy((-12).dp)
+        verticalArrangement = Arrangement.spacedBy(Spacing.s)
     ) {
         NOTIF_PREVIEWS.forEachIndexed { i, preview ->
-            AnimatedVisibility(
-                visible = visibleStates.value[i],
-                enter = slideInVertically(
-                    initialOffsetY = { -30 },
-                    animationSpec = tween(500)
-                ) + fadeIn(tween(500))
-            ) {
-                NotifPreviewCard(
-                    textRes = preview.textRes,
-                    alpha = preview.alpha
-                )
-            }
+            val entrance by rememberStaggeredEntrance(i)
+            NotifPreviewCard(
+                textRes = preview.textRes,
+                alpha = preview.alpha,
+                modifier = Modifier.graphicsLayer {
+                    this.alpha = entrance
+                    translationY = (entrance - 1f) * 20.dp.toPx()
+                }
+            )
         }
     }
 }
 
 @Composable
-private fun NotifPreviewCard(textRes: StringResource, alpha: Float) {
+private fun NotifPreviewCard(textRes: StringResource, alpha: Float, modifier: Modifier = Modifier) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(SubTrackShapes.l)
             .background(Color.White.copy(alpha = 0.08f * alpha))

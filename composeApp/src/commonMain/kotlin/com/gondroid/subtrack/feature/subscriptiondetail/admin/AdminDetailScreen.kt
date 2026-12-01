@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.admin
 
+import com.gondroid.subtrack.core.designsystem.components.indicators.DelayedLoading
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -67,7 +68,7 @@ fun AdminDetailScreen(
             .background(BgPage)
     ) {
         when (val state = uiState) {
-            AdminDetailUiState.Loading -> AdminDetailSkeleton(modifier = Modifier.padding(top = Spacing.s))
+            AdminDetailUiState.Loading -> DelayedLoading { AdminDetailSkeleton(modifier = Modifier.padding(top = Spacing.s)) }
             // Right after deleting, the router leaves this screen; don't flash "not found" meanwhile.
             AdminDetailUiState.NotFound -> if (!deleting) AdminDetailNotFound(onBack = onBack)
             is AdminDetailUiState.Success -> AdminDetailContent(

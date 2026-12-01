@@ -134,8 +134,6 @@ fun EditMemberSheet(
                 )
                 Box(modifier = Modifier.width(1.dp).height(32.dp).background(BorderDefault))
                 StatItem(value = "$monthsInGroup", label = "Meses")
-                Box(modifier = Modifier.width(1.dp).height(32.dp).background(BorderDefault))
-                StatItem(value = "—", label = "Puntual")
             }
             Spacer(Modifier.height(Spacing.m))
 
