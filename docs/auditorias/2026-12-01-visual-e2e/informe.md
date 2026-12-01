@@ -1,8 +1,8 @@
 # Auditoría visual y de E2E — 2026-12-01
 
 iPhone 17 (simulador, iOS 27.2) con teclado en pantalla. Onboarding en **Release**; lo que va después del login en Debug
-con `fakeAuth`. Evidencia: capturas, videos por fotogramas y flujos de Maestro. No se probó en iPhone real, con letra
-grande ni con VoiceOver. Todavía no se corrigió nada.
+con `fakeAuth`. Evidencia: capturas, videos por fotogramas y flujos de Maestro. No se probó en iPhone real ni con
+VoiceOver. El cuadro describe el estado **antes** de los arreglos; ver "Resultado" al final.
 
 ## Hallazgos
 
@@ -43,3 +43,20 @@ grande ni con VoiceOver. Todavía no se corrigió nada.
 `keyboard_wizard`, `keyboard_dismiss` y `keyboard_search`. Fallan hoy en iOS por los hallazgos 1 y 2: son la prueba de
 que el arreglo funciona. En Android las coordenadas del monto no coinciden: hasta tener etiqueta (hallazgo 16), los dos
 primeros solo valen en iOS.
+
+## Resultado
+
+Corregidos los 16, más los que aparecieron al arreglarlos:
+
+| Encontrado por | Problema | Arreglo |
+|---|---|---|
+| `edit_alias` | Editar el alias de cobro no hacía nada: lo escrito se descartaba | El borrador no estaba en el `combine` |
+| Lectura del código | Dividir por porcentaje no dejaba crear | Exigía 100 % sin contar la parte del admin |
+| Lectura del código | Monto fijo: el campo se reformateaba en cada tecla | Texto propio mientras se escribe |
+| Video en Release | La primera visita a Perfil congelaba ~320 ms | La fuente de emojis se carga en el arranque |
+| iPhone SE y letra grande | Montos, pestañas y filtros partidos | Dos líneas y autoajuste |
+
+Sobre el hallazgo 12: los filtros ya reservaban 48 dp de zona táctil; solo faltaba el título.
+
+Los avisos (hallazgo 6) quedaron anunciados como "próximamente". Sigue abierto si conviene pedir el permiso antes de
+que exista la función.
