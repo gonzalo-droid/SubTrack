@@ -1,0 +1,21 @@
+# Plantillas: crear un mensaje propio escribiendo su nombre y verlo en Perfil.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Perfil"
+- tapOn: "+ Nueva"
+- extendedWaitUntil:
+    visible: "Nueva plantilla"
+    timeout: 5000
+- tapOn: "Ej. Amigable"
+- waitForAnimationToEnd
+- inputText: "Cordial"
+- tapOn: "Escribe tu mensaje aquí…"
+- waitForAnimationToEnd
+- inputText: "Hola, te recuerdo el pago de este mes"
+- tapOn: "Guardar"
+- extendedWaitUntil:
+    notVisible: "Nueva plantilla"
+    timeout: 8000
+- scrollUntilVisible:
+    element: "Cordial"

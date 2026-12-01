@@ -9,10 +9,9 @@ appId: com.gondroid.subtrack
 - assertVisible: "¿Quién paga Spotify?"
 - tapOn: "Continuar"
 - assertVisible: "3/5"
-- tapOn:
-    point: "30%,34%"                  # campo del monto
+- tapOn: "0.00"                       # campo del monto
 - inputText: "45"
-- assertVisible: "45"                 # si el toque no cayó en el campo, aquí falla en vez de dar un falso verde
+- assertVisible: ".*45"                # si el toque no cayó en el campo, aquí falla en vez de dar un falso verde
 - waitForAnimationToEnd               # el teclado termina de subir, como cuando escribe una persona
 - tapOn:
     text: "Continuar"

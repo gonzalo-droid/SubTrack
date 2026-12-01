@@ -19,10 +19,8 @@ appId: com.gondroid.subtrack
 - inputText: "Lucia Torres"
 - tapOn: "+51 9XX XXX XXX"
 - inputText: "987654321"
-- hideKeyboard
-- tapOn:                              # en iOS, cerrar el teclado ya confirma la hoja
-    text: "Agregar"
-    optional: true
+- waitForAnimationToEnd               # la hoja sube con el teclado
+- tapOn: "Agregar"                  # con el teclado abierto
 - assertVisible: "Lucia Torres"
 - tapOn: "Continuar"
 - assertVisible: "Partes iguales"

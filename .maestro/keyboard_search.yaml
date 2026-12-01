@@ -17,7 +17,11 @@ appId: com.gondroid.subtrack
     visible: "Te deben.*"
     timeout: 5000
 - tapOn: "Buscar persona.*"
+- waitForAnimationToEnd
 - inputText: "Ana"
+- assertVisible: "Ana"
+- pressKey: Enter                     # la tecla de cierre del teclado devuelve la barra
+- waitForAnimationToEnd
 - tapOn: "Perfil"
 - extendedWaitUntil:
     visible: "Mis mensajes"

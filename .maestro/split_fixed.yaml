@@ -1,0 +1,20 @@
+# División por monto fijo: se escribe un monto con decimales y se guarda con el teclado abierto.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- runFlow: common/to_split_step.yaml
+- tapOn: "Montos fijos"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "13.45"
+- tapOn: "13.45"
+- waitForAnimationToEnd
+- eraseText: 8                        # el cursor puede quedar en medio: borra lo que haya antes
+- inputText: "1.5"
+- assertVisible: ".*1\\.5.*"
+- tapOn:
+    text: "Crear y enviar invitaciones"
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "Saltar por ahora|¡Listo!"
+    timeout: 8000

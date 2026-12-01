@@ -1,0 +1,15 @@
+# Referidos: abre el código QR.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Perfil"
+- scrollUntilVisible:
+    element: "Invita y gana Pro"
+- tapOn: "Invita y gana Pro"
+- extendedWaitUntil:
+    visible: "TU CÓDIGO"
+    timeout: 5000
+- tapOn: "QR"
+- extendedWaitUntil:
+    visible: "Muestra este QR"
+    timeout: 5000

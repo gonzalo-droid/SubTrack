@@ -28,6 +28,11 @@ else
   }
 fi
 
+# Rules: no coordinates (false greens) and no hideKeyboard (a person has no such button)
+if grep -nE "^[^#]*(point:|hideKeyboard)" *.yaml common/*.yaml; then
+  echo "Flows must not use point: or hideKeyboard"; exit 1
+fi
+
 failed=0
 for flow in $flows; do
   reset

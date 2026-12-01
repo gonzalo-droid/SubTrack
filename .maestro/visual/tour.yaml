@@ -1,0 +1,51 @@
+# Recorrido para la revisión visual: una captura por pantalla (audit.sh arma la lámina). No prueba nada por sí solo.
+appId: com.gondroid.subtrack
+---
+- runFlow: ../common/fresh_start.yaml
+- takeScreenshot: ${OUT}/01_inicio
+- tapOn: "Suscripciones"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/02_suscripciones
+- scrollUntilVisible:
+    element: "Netflix Premium"
+- tapOn: "Netflix Premium"
+- extendedWaitUntil: { visible: "Más opciones", timeout: 8000 }
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/03_detalle_admin
+- tapOn: "Volver"
+- scrollUntilVisible:
+    element: "Disney.*"
+- tapOn: "Disney.*"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/04_detalle_miembro
+- tapOn: "Volver"
+- tapOn: "Personas"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/05_personas
+- tapOn: "Perfil"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/06_perfil
+- tapOn: "Ajustes"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/07_ajustes
+- tapOn: "Volver"
+- tapOn: "Inicio"
+- tapOn: "Crear suscripción"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/08_asistente
+- scrollUntilVisible:
+    element: "Spotify"
+- tapOn: "Spotify"
+- tapOn: "Continuar"
+- waitForAnimationToEnd
+- tapOn: "Continuar"
+- waitForAnimationToEnd
+- tapOn: "0.00"
+- inputText: "45"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/09_monto_teclado
+- tapOn: "Continuar"
+- tapOn: "+ Agregar miembro"
+- tapOn: "Ej. María García"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}/10_miembro_teclado

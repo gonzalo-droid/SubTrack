@@ -1,0 +1,17 @@
+# Editar perfil: escribir con el teclado abierto y guardar sin cerrarlo.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- tapOn: "Perfil"
+- tapOn: "Ajustes"
+- tapOn: "Datos personales"
+- extendedWaitUntil:
+    visible: "Guardar cambios"
+    timeout: 5000
+- tapOn: "Gonzalo Meza"
+- waitForAnimationToEnd
+- inputText: "X"
+- tapOn: "Guardar"                    # el de arriba: siempre a la vista con el teclado abierto
+- extendedWaitUntil:
+    notVisible: "Guardar cambios"
+    timeout: 5000
