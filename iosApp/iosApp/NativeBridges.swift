@@ -143,7 +143,8 @@ final class FirebaseAuthBridge: AuthNativeBridge {
         // App Store guideline 5.1.1(v): deleting an Apple account also revokes its token
         guard let appleAuthorizationCode else { return delete() }
         Auth.auth().revokeToken(withAuthorizationCode: appleAuthorizationCode) { error in
-            if let error { return completion(describe(error)) }
+            // The cloud data is already gone here: a failed revocation must not leave the account half deleted
+            if let error { print("Apple token revocation failed: \(describe(error))") }
             delete()
         }
     }
