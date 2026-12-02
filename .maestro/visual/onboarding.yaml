@@ -2,9 +2,8 @@
 appId: com.gondroid.subtrack
 ---
 - launchApp
-- extendedWaitUntil: { visible: "Siguiente.*", timeout: 60000 }
-- tapOn: "Siguiente.*"
-- tapOn: "Siguiente.*"
-- tapOn: "Empezar.*"
+- extendedWaitUntil: { visible: "Empezar", timeout: 60000 }
+- takeScreenshot: ${OUT}/11_bienvenida
+- tapOn: "Empezar"
 - extendedWaitUntil: { visible: "Continuar con Google", timeout: 10000 }
-- takeScreenshot: ${OUT}/11_crea_tu_cuenta
+- takeScreenshot: ${OUT}/12_crea_tu_cuenta

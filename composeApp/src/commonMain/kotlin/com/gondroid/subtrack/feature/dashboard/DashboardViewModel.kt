@@ -4,6 +4,8 @@ import com.gondroid.subtrack.domain.util.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gondroid.subtrack.core.preferences.UserPreferences
+import com.gondroid.subtrack.domain.usecase.alias.GetUserAliasUseCase
 import com.gondroid.subtrack.domain.usecase.subscription.GetDebtorsUseCase
 import com.gondroid.subtrack.domain.usecase.subscription.GetInsightsUseCase
 import com.gondroid.subtrack.domain.usecase.subscription.GetSubscriptionsUseCase
@@ -13,13 +15,16 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class DashboardViewModel(
     private val getSubscriptionsUseCase: GetSubscriptionsUseCase,
     private val getUpcomingCutoffsUseCase: GetUpcomingCutoffsUseCase,
     private val getDebtorsUseCase: GetDebtorsUseCase,
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
-    private val getInsightsUseCase: GetInsightsUseCase
+    private val getInsightsUseCase: GetInsightsUseCase,
+    getUserAlias: GetUserAliasUseCase,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     val uiState: StateFlow<DashboardUiState> = combine(
@@ -57,8 +62,23 @@ class DashboardViewModel(
         initialValue = DashboardUiState.Loading
     )
 
-    fun onReminderSent(memberId: String, subscriptionId: String) {
-        // TODO: [fase-2] registrar evento en Firebase Analytics
+    /** "Primeros pasos" card; null when it shouldn't show. */
+    val gettingStarted: StateFlow<GettingStarted?> = combine(
+        userPreferences.usageRole,
+        userPreferences.gettingStartedDismissed,
+        getSubscriptionsUseCase(),
+        getUserAlias(),
+        userPreferences.chargeSent
+    ) { role, dismissed, summary, alias, chargeSent ->
+        gettingStarted(role, dismissed, summary.personalSubscriptions + summary.sharedSubscriptions, alias, chargeSent)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun dismissGettingStarted() {
+        viewModelScope.launch { userPreferences.dismissGettingStarted() }
+    }
+
+    fun onReminderSent() {
+        viewModelScope.launch { userPreferences.setChargeSent() }
     }
 
 }

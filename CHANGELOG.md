@@ -28,6 +28,9 @@ First version: Android and iOS from one Kotlin Multiplatform codebase.
 - `schemaVersion` in the user document so future data changes stay compatible
 - Own pages (privacy, terms) open in an in-app browser: Custom Tabs on Android, Safari view on iOS
 - Clear "no connection" message when sign-in, sign-out or account deletion fail for lack of network
+- Onboarding by role: one welcome screen, sign-in and "How do you use your subscriptions?", which opens the create wizard in shared or personal mode
+- "Getting started" checklist on Inicio for users who charge others (add subscription, add people, set where you get paid, send the first charge)
+- Empty People and Subscriptions screens say what to do next
 
 ### Changed
 - Kotlin Multiplatform with Compose Multiplatform: `androidApp`, `composeApp` and `iosApp` modules

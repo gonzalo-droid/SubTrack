@@ -101,6 +101,20 @@
     <string name="dashboard_empty_subtitle">Add your first subscription to start managing your spending.</string>
     <string name="dashboard_empty_cta">Add subscription</string>
 
+    <!-- Dashboard — getting started -->
+    <string name="dashboard_getting_started_title">Getting started</string>
+    <string name="dashboard_getting_started_progress">%1$d of %2$d</string>
+    <string name="dashboard_getting_started_dismiss_cd">Hide getting started</string>
+    <string name="dashboard_getting_started_done_state">Done</string>
+    <string name="dashboard_getting_started_add_subscription">Add your subscription</string>
+    <string name="dashboard_getting_started_add_subscription_desc">The one you pay each month.</string>
+    <string name="dashboard_getting_started_add_people">Add the people you share with</string>
+    <string name="dashboard_getting_started_add_people_desc">Add the members of a shared subscription.</string>
+    <string name="dashboard_getting_started_set_alias">Set where you get paid</string>
+    <string name="dashboard_getting_started_set_alias_desc">Your Yape, Plin or CCI goes in every charge.</string>
+    <string name="dashboard_getting_started_send_charge">Send your first charge</string>
+    <string name="dashboard_getting_started_send_charge_desc">SubTrack writes the message and you send it on WhatsApp.</string>
+
     <!-- WhatsApp -->
     <string name="whatsapp_not_installed">WhatsApp is not installed</string>
     <string name="whatsapp_invalid_phone">Invalid phone number</string>
@@ -527,37 +541,32 @@
     <string name="create_subscription_success_another_desc">Go back to step 1 with a clean wizard.</string>
     <string name="create_subscription_success_home">Done</string>
 
+    <!-- Onboarding — Welcome -->
+    <string name="onboarding_welcome_eyebrow">Shared subscriptions</string>
+    <string name="onboarding_welcome_title">Your subscriptions, in order</string>
+    <string name="onboarding_welcome_desc_prefix">See what you pay each month and what is due soon. If you share an account, SubTrack writes the charge and you just </string>
+    <string name="onboarding_welcome_desc_bold">send it on WhatsApp.</string>
+    <string name="onboarding_welcome_cta">Get started</string>
+
+    <!-- Onboarding — Role -->
+    <string name="onboarding_role_eyebrow">Last step</string>
+    <string name="onboarding_role_title">How do you use your subscriptions?</string>
+    <string name="onboarding_role_hint">We will take you to add the first one. You can change everything later.</string>
+    <string name="onboarding_role_charge">I pay an account and charge others</string>
+    <string name="onboarding_role_charge_desc">Split the cost and charge each person on WhatsApp.</string>
+    <string name="onboarding_role_personal">I just want to track my spending</string>
+    <string name="onboarding_role_personal_desc">Add what you pay and see what is due soon.</string>
+    <string name="onboarding_role_pay_share">Someone charges me</string>
+    <string name="onboarding_role_pay_share_desc">Add it as yours, with the amount of your share.</string>
+    <string name="onboarding_role_continue">Continue</string>
+
     <!-- Onboarding — common -->
-    <string name="onboarding_skip">Skip</string>
-    <string name="onboarding_success_fallback_name">friend</string>
-    <string name="onboarding_next">Next →</string>
     <string name="onboarding_skip_for_now">Skip for now</string>
-    <string name="onboarding_value_eyebrow">VALUE %1$d OF 3</string>
 
-    <!-- Onboarding — Tracker -->
-    <string name="onboarding_tracker_title">Everything in one place</string>
-    <string name="onboarding_tracker_desc_prefix">Add all your subscriptions and see exactly </string>
-    <string name="onboarding_tracker_desc_bold">how much you spend each month.</string>
-    <string name="onboarding_tracker_desc_suffix"> Netflix, Spotify, ChatGPT and more.</string>
-
-    <!-- Onboarding — Share -->
-    <string name="onboarding_share_title">Share with friends</string>
-    <string name="onboarding_share_desc_prefix">Split shared accounts and collect on </string>
-    <string name="onboarding_share_desc_bold">WhatsApp with one tap.</string>
-    <string name="onboarding_share_desc_suffix"> No drama, no forgetting.</string>
-    <string name="onboarding_share_bubble">Hi! 👋 Just a reminder that Netflix is due on the 15th. Your share is S/13.73. Can you transfer it to me? — SubTrack</string>
-    <string name="onboarding_share_calc_total">S/ 54.90</string>
-    <string name="onboarding_share_calc_result">S/ 13.73 each</string>
-
-    <!-- Onboarding — Insights -->
-    <string name="onboarding_insights_title">Never overpay</string>
-    <string name="onboarding_insights_desc_prefix">SubTrack adds up what you pay and </string>
-    <string name="onboarding_insights_desc_bold">shows you what's due soon.</string>
-    <string name="onboarding_insights_desc_suffix"></string>
-    <string name="onboarding_insights_cta">Get started →</string>
-    <string name="onboarding_insights_card1">You spend S/ 168.70 on subscriptions this month</string>
-    <string name="onboarding_insights_card2">Netflix is due in 3 days</string>
-    <string name="onboarding_insights_card3">You could save S/ 41.18 by sharing it</string>
+    <!-- Onboarding — Welcome visual -->
+    <string name="onboarding_welcome_bubble">Hi! 👋 Just a reminder that Netflix is due on the 15th. Your share is S/13.73. Can you transfer it to me? — SubTrack</string>
+    <string name="onboarding_welcome_calc_total">S/ 54.90</string>
+    <string name="onboarding_welcome_calc_result">S/ 13.73 each</string>
 
     <!-- Onboarding — Auth -->
     <string name="onboarding_auth_title">Create your account</string>
@@ -573,27 +582,6 @@
     <string name="onboarding_notif_preview1">Netflix is due in 3 days. María and Carlos haven't paid yet</string>
     <string name="onboarding_notif_preview2">Spotify is due tomorrow · S/ 6.50</string>
     <string name="onboarding_notif_preview3">Carlos paid you S/ 13.73 for Netflix 🎉</string>
-
-    <!-- Onboarding — First subscription -->
-    <string name="onboarding_first_sub_title_line1">Add your</string>
-    <string name="onboarding_first_sub_title_accent">first</string>
-    <string name="onboarding_first_sub_title_line2">subscription</string>
-    <string name="onboarding_first_sub_subtitle">Pick one to start. You can add more later.</string>
-    <string name="onboarding_first_sub_hint">+ ADD MORE LATER</string>
-    <string name="onboarding_first_sub_other">Other</string>
-    <string name="onboarding_first_sub_cta_selected">Continue with %1$s →</string>
-    <string name="onboarding_first_sub_cta_empty">Select a service</string>
-
-    <!-- Onboarding — Success -->
-    <string name="onboarding_success_title">All set, %1$s!</string>
-    <string name="onboarding_success_subtitle_with_sub">%1$s is now in your tracker. What do you want to do next?</string>
-    <string name="onboarding_success_subtitle_empty">Your account is ready. What do you want to do first?</string>
-    <string name="onboarding_success_add_another">Add another subscription</string>
-    <string name="onboarding_success_add_another_desc">SPOTIFY · HBO · CHATGPT…</string>
-    <string name="onboarding_success_share">Share with friends</string>
-    <string name="onboarding_success_share_desc">SPLIT NETFLIX · SAVE S/ 41</string>
-    <string name="onboarding_success_go_home">Go to home</string>
-    <string name="onboarding_success_go_home_desc">SEE YOUR DASHBOARD</string>
 
     <!-- Member detail screen -->
     <string name="member_detail_my_share">Your share</string>
@@ -638,14 +626,15 @@
     <string name="subscription_list_stat_personal">Personal</string>
     <string name="subscription_list_stat_shared">Shared</string>
     <string name="subscription_list_stat_monthly">Monthly</string>
-    <string name="subscription_list_empty">No subscriptions</string>
+    <string name="subscription_list_empty">No subscriptions here. Tap + to add one.</string>
     <string name="subscription_list_fab_cd">Create subscription</string>
     <string name="subscription_list_tag_admin">ADMIN</string>
     <string name="subscription_list_tag_member">MEMBER</string>
 
     <!-- People screen -->
     <string name="people_search_hint">Search person…</string>
-    <string name="people_empty">No people yet</string>
+    <string name="people_empty">People who owe you show up here. Share a subscription and add its members.</string>
+    <string name="people_empty_cta">Share a subscription</string>
     <string name="people_empty_search">No results</string>
     <string name="people_has_app_tag">APP</string>
     <string name="people_owes_label">owes</string>

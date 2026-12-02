@@ -1,0 +1,34 @@
+# Onboarding por rol, "cobro a otros": abre el asistente en modo compartido y, al volver a Inicio,
+# muestra "Primeros pasos", que se puede ocultar. El permiso de avisos no se pide en el onboarding.
+appId: com.gondroid.subtrack
+---
+- launchApp:
+    arguments:
+      fakeAuth: true            # debug-only: skips the real Google/Firebase sign-in
+- extendedWaitUntil:
+    visible: "Empezar"
+    timeout: 90000
+- tapOn: "Empezar"
+- extendedWaitUntil:
+    visible: "Continuar con Google"
+    timeout: 15000
+- tapOn: "Continuar con Google"
+- extendedWaitUntil:
+    visible: "¿Cómo usas tus suscripciones?"
+    timeout: 15000
+- assertNotVisible: "Activar notificaciones"
+- tapOn: "Pago una cuenta y cobro a otros"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "1/5"                             # asistente abierto en modo compartido
+    timeout: 15000
+- tapOn: "Cerrar asistente"
+- tapOn:                                       # sin cambios no pide confirmación
+    text: "Descartar"
+    optional: true
+- extendedWaitUntil:
+    visible: "Primeros pasos"
+    timeout: 15000
+- assertVisible: "Envía tu primer cobro"
+- tapOn: "Ocultar primeros pasos"
+- assertNotVisible: "Primeros pasos"

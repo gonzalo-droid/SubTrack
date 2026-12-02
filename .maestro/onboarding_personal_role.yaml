@@ -1,0 +1,36 @@
+# Onboarding por rol, "ordenar mis gastos": abre el asistente personal (3 pasos) y Inicio no
+# muestra "Primeros pasos", que es solo para quien cobra.
+appId: com.gondroid.subtrack
+---
+- launchApp:
+    arguments:
+      fakeAuth: true            # debug-only: skips the real Google/Firebase sign-in
+- extendedWaitUntil:
+    visible: "Empezar"
+    timeout: 90000
+- tapOn: "Empezar"
+- extendedWaitUntil:
+    visible: "Continuar con Google"
+    timeout: 15000
+- tapOn: "Continuar con Google"
+- extendedWaitUntil:
+    visible: "¿Cómo usas tus suscripciones?"
+    timeout: 15000
+- tapOn: "Solo quiero ordenar mis gastos"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "1/3"
+    timeout: 15000
+- tapOn: "Netflix"
+- tapOn: "Continuar"
+- tapOn: "Solo yo"
+- tapOn: "Continuar"
+- assertVisible: "DÍA DE CORTE"                # el monto y el día se piden, no se inventan
+- tapOn: "Cerrar asistente"
+- tapOn:
+    text: "Descartar"
+    optional: true
+- extendedWaitUntil:
+    visible: "Suscripciones"
+    timeout: 15000
+- assertNotVisible: "Primeros pasos"

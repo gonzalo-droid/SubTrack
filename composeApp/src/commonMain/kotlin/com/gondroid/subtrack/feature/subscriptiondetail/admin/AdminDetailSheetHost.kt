@@ -153,7 +153,8 @@ private fun EditMemberSheetEntry(
                 amount = formatTwoDecimals(member.shareAmount),
                 adminName = data?.adminName.orEmpty()
             )
-            WhatsAppHelper.openWhatsApp(externalActions, member.phone, msg)?.let(messenger::show)
+            val error = WhatsAppHelper.openWhatsApp(externalActions, member.phone, msg)
+            if (error == null) viewModel.onReminderSent() else messenger.show(error)
             viewModel.closeSheet()
         },
         onMarkAsPaid = { viewModel.markAsPaid(member.id) },

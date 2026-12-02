@@ -50,7 +50,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.ui.semantics.Role
 import com.gondroid.subtrack.core.designsystem.components.buttons.PrimaryButton
-import com.gondroid.subtrack.core.designsystem.components.indicators.ProgressDots
 import com.gondroid.subtrack.core.designsystem.theme.AccentAmber
 import com.gondroid.subtrack.core.designsystem.theme.AccentGreen
 import com.gondroid.subtrack.core.designsystem.theme.BgPage
@@ -75,9 +74,7 @@ private val NOTIF_PREVIEWS = listOf(
 fun NotificationsPermissionScreen(
     onGrant: () -> Unit,
     onSkip: () -> Unit,
-    modifier: Modifier = Modifier,
-    /** Onboarding progress (0-based); null when shown outside the onboarding. */
-    progressStep: Int? = null
+    modifier: Modifier = Modifier
 ) {
     val requestPermission = rememberNotificationPermissionRequest { granted -> if (granted) onGrant() else onSkip() }
 
@@ -89,17 +86,6 @@ fun NotificationsPermissionScreen(
             .padding(horizontal = Spacing.base),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Top bar: the only skip action lives under the CTA
-        if (progressStep != null) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = Spacing.m)
-            ) {
-                ProgressDots(totalSteps = 2, currentStep = progressStep)
-            }
-        }
-
         Spacer(Modifier.weight(1f))
 
         // Notification previews

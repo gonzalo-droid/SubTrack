@@ -195,7 +195,7 @@ val uiModule = module {
     viewModel { (templateId: String?) -> EditTemplateViewModel(templateId, get(), get(), get()) }
     viewModelOf(::TemplatesViewModel)
     viewModel { (subscriptionId: String) -> SubscriptionDetailRouterViewModel(subscriptionId, get(), get()) }
-    viewModel { (subscriptionId: String) -> AdminDetailViewModel(subscriptionId, get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    viewModel { (subscriptionId: String) -> AdminDetailViewModel(subscriptionId, get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { (subscriptionId: String, memberId: String) -> MemberHistoryViewModel(subscriptionId, memberId, get(), get(), get()) }
     viewModel { (memberId: String, subscriptionId: String) -> MemberDetailViewModel(memberId, subscriptionId, get(), get(), get(), get()) }
     viewModelOf(::SubscriptionListViewModel)
