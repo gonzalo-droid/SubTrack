@@ -57,7 +57,6 @@ import androidx.compose.material.icons.outlined.Add
 fun DashboardScreen(
     onNavigateToDetail: (String) -> Unit,
     onNavigateToCreate: () -> Unit,
-    onNavigateToNotifications: () -> Unit,
     onNavigateToProfile: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = koinViewModel()
@@ -76,7 +75,6 @@ fun DashboardScreen(
             data = state.data,
             onNavigateToDetail = onNavigateToDetail,
             onNavigateToCreate = onNavigateToCreate,
-            onNavigateToNotifications = onNavigateToNotifications,
             onNavigateToProfile = onNavigateToProfile,
             onReminderTap = { memberId, subscriptionId, phone ->
                 val debtor = state.data.debtors.find { it.memberId == memberId }
@@ -104,7 +102,6 @@ internal fun DashboardContent(
     data: DashboardData,
     onNavigateToDetail: (String) -> Unit,
     onNavigateToCreate: () -> Unit,
-    onNavigateToNotifications: () -> Unit,
     onNavigateToProfile: () -> Unit,
     onReminderTap: (memberId: String, subscriptionId: String, phone: String) -> Unit,
     modifier: Modifier = Modifier
@@ -130,7 +127,6 @@ internal fun DashboardContent(
             DashboardHeader(
                 user = data.user,
                 today = data.today,
-                onNotificationsClick = onNavigateToNotifications,
                 onAvatarClick = onNavigateToProfile
             )
 
@@ -269,7 +265,6 @@ internal fun DashboardSuccessPreview() {
             data = data,
             onNavigateToDetail = {},
             onNavigateToCreate = {},
-            onNavigateToNotifications = {},
             onNavigateToProfile = {},
             onReminderTap = { _, _, _ -> }
         )
@@ -291,7 +286,6 @@ internal fun DashboardPersonalOnlyPreview() {
             data = data,
             onNavigateToDetail = {},
             onNavigateToCreate = {},
-            onNavigateToNotifications = {},
             onNavigateToProfile = {},
             onReminderTap = { _, _, _ -> }
         )

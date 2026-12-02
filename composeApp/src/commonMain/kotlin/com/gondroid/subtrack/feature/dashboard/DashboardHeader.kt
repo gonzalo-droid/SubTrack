@@ -15,7 +15,6 @@ import com.gondroid.subtrack.resources.dashboard_hero_services_debtors_prefix
 import com.gondroid.subtrack.resources.dashboard_hero_shared
 import com.gondroid.subtrack.resources.dashboard_hero_upcoming
 import com.gondroid.subtrack.resources.dashboard_net_badge
-import com.gondroid.subtrack.resources.dashboard_notifications_cd
 import com.gondroid.subtrack.resources.dashboard_total_monthly
 import com.gondroid.subtrack.resources.dashboard_upcoming_see_all
 import com.gondroid.subtrack.resources.dashboard_upcoming_title
@@ -36,7 +35,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.List
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,7 +49,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.gondroid.subtrack.core.designsystem.components.avatar.Avatar
-import com.gondroid.subtrack.core.designsystem.components.buttons.STIconButton
 import com.gondroid.subtrack.core.designsystem.components.cards.HeroCard
 import com.gondroid.subtrack.core.designsystem.components.cards.SurfaceCard
 import com.gondroid.subtrack.core.designsystem.components.text.AmountDisplay
@@ -76,7 +73,6 @@ import androidx.compose.material3.Icon
 internal fun DashboardHeader(
     user: com.gondroid.subtrack.domain.model.User,
     today: LocalDate,
-    onNotificationsClick: () -> Unit,
     onAvatarClick: () -> Unit
 ) {
     Row(
@@ -97,13 +93,6 @@ internal fun DashboardHeader(
                 color = TextPrimary
             )
         }
-        STIconButton(
-            icon = Icons.Outlined.Notifications,
-            contentDescription = stringResource(Res.string.dashboard_notifications_cd),
-            onClick = onNotificationsClick,
-            showBadge = true
-        )
-        Spacer(Modifier.width(Spacing.s))
         Avatar(
             name = user.name,
             size = 36.dp,
