@@ -31,6 +31,18 @@ Formato: fecha, decisión, por qué, y qué la haría cambiar.
 - **Decisión:** `IPHONEOS_DEPLOYMENT_TARGET = 16.0`.
 - **Por qué:** abrir los ajustes de notificaciones de la app (`UIApplicationOpenNotificationSettingsURLString`) necesita iOS 16, y la app aún no tiene usuarios en versiones anteriores.
 
+## 2026-11-27 — Páginas propias en el navegador de la app (LNK-01)
+
+- **Decisión:** privacidad y términos (`https://nekodojo.app/…`) se abren con Custom Tabs en Android y `SFSafariViewController` en iOS, sin salir de la app; WhatsApp y las tiendas siguen yendo a la app del sistema. Lo decide `OwnPagesUriHandler` en `App.kt`.
+- **Por qué:** cumple la intención de la regla (no sacar al usuario de la app) sin mantener un WebView propio ni su política de enlaces.
+- **Cambiaría si:** hace falta interactuar con la página desde la app (por ejemplo, un formulario de borrado de cuenta embebido).
+
+## 2026-11-27 — Cuenta obligatoria (ACC-04)
+
+- **Decisión:** la app sigue pidiendo iniciar sesión (Google, y en iOS también Apple) en el onboarding; no hay modo sin cuenta.
+- **Por qué:** la cobranza compartida (miembros con app, solicitudes de salida) y el respaldo en Firestore dependen de una cuenta; un modo local duplicaría el flujo y el soporte de migración de datos.
+- **Cambiaría si:** las métricas muestran abandono en el paso de login, o la app se usa sobre todo para suscripciones personales.
+
 ## 2026-11-26 — Koin en vez de Hilt (ARQ-04)
 
 - **Decisión:** se reemplazó Hilt por Koin 4.2 como primer paso de la migración a KMP (`docs/plans/2026-11-26-kmp-migration.md`).
@@ -42,3 +54,22 @@ Formato: fecha, decisión, por qué, y qué la haría cambiar.
 - **Decisión:** Firebase Auth (Google con Credential Manager) y Firestore (`users/{uid}/…`) como espejo del store en memoria; Room es la caché offline. Sin Ktor ni API REST propia.
 - **Por qué:** la app no procesa pagos ni necesita lógica de servidor todavía; Firestore da sincronización y modo offline sin mantener un servidor. Las reglas de seguridad viven en `firestore.rules`.
 - **Cambiaría si:** hace falta lógica del lado del servidor que no quepa en Cloud Functions, o el costo de Firestore crece más que el de un backend propio.
+
+## 2026-11-27 — Sin pantalla de error con "Reintentar" (UIS-01)
+
+- **Decisión:** las pantallas tienen carga (esqueletos), vacío y contenido, pero no un estado de error con "Reintentar". Los errores de red solo aparecen en las operaciones de cuenta (entrar, cerrar sesión, borrar), como mensaje.
+- **Por qué:** las pantallas leen el store en memoria que llena Room; nunca esperan a la red, así que no hay una carga que pueda fallar y reintentarse. Firestore sincroniza por detrás.
+- **Cambiaría si:** alguna pantalla pasa a leer directo de la red (por ejemplo, datos de miembros que viven en la cuenta de otro usuario).
+
+## 2026-11-27 — Sign in with Apple solo en iOS (App Store 4.8)
+
+- **Decisión:** iOS ofrece "Continuar con Apple" con el botón nativo de Apple, arriba del de Google; Android sigue solo con Google. Al borrar la cuenta se pide iniciar sesión otra vez con el mismo proveedor y, si es Apple, se revoca su token antes de borrar (5.1.1(v)).
+- **Por qué:** App Store exige Apple cuando la app ofrece otro login social; Play no lo pide y en Android la cuenta de Google ya está en el teléfono.
+- **Consola (2026-12-01):** App ID con la capacidad activa y proveedor Apple habilitado en Firebase. Falta la clave de Apple en Firebase, que es la que permite revocar el token; si la revocación falla, la cuenta se borra igual.
+
+
+## 2026-12-01 — Dominio y titular: Nekodojo
+
+- **Decisión:** la web de SubTrack vive en `nekodojo.app/apps/subtrack` y el titular del copyright es Nekodojo. Los enlaces de referidos usan `…/download?ref=<código>`; `subtrack.app` ya no se usa.
+- **Por qué:** es el sitio del estudio, con las páginas legales publicadas; `subtrack.app` no es nuestro.
+- **Cambiaría si:** se compra un dominio propio para la app. `download` todavía no lee `ref` (pendiente con DL-01).

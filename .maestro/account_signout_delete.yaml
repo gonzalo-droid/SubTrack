@@ -5,21 +5,25 @@ appId: com.gondroid.subtrack
 - runFlow: common/fresh_start.yaml
 - tapOn: "Perfil"
 - scrollUntilVisible:
-    element: "Cerrar sesión"
+    element: "v.* build .*"      # lo último de la pantalla: así la fila no queda detrás de la barra inferior
 - tapOn: "Cerrar sesión"
 - assertVisible: "¿Cerrar sesión?"
-- tapOn: "Cerrar sesión"         # con el diálogo abierto solo queda su botón
+- tapOn:                         # el botón del diálogo; en iOS la fila de atrás sigue en el árbol
+    text: "Cerrar sesión"
+    rightOf: "Cancelar"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Empezar"
     timeout: 30000
 # Vuelve a entrar y elimina la cuenta desde Ajustes
-- tapOn: "Saltar"
+- tapOn: "Empezar"
+- extendedWaitUntil:
+    visible: "Continuar con Google"
+    timeout: 15000
 - tapOn: "Continuar con Google"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Saltar por ahora"
     timeout: 15000
-- tapOn: "Saltar"
-- tapOn: "Ir al inicio"
+- tapOn: "Saltar por ahora"
 - extendedWaitUntil:
     visible: "Suscripciones"
     timeout: 30000
@@ -30,7 +34,9 @@ appId: com.gondroid.subtrack
     element: "Eliminar cuenta"
 - tapOn: "Eliminar cuenta"
 - assertVisible: "¿Eliminar tu cuenta?"
-- tapOn: "Eliminar"
+- tapOn:
+    text: "Eliminar"
+    rightOf: "Cancelar"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Empezar"
     timeout: 30000

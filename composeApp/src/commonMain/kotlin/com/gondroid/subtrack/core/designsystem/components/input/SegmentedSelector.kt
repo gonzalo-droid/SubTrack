@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.core.designsystem.components.input
 
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -108,7 +110,10 @@ fun <T> SegmentedSelector(
                         Text(
                             text = labelProvider(option),
                             style = SubTrackType.monoS,
-                            color = if (isActive) TextPrimary else TextTertiary
+                            color = if (isActive) TextPrimary else TextTertiary,
+                            maxLines = 1,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 5.sp, maxFontSize = SubTrackType.monoS.fontSize),
+                            modifier = Modifier.weight(1f, fill = false)
                         )
                         if (count != null) {
                             Spacer(Modifier.width(4.dp))
@@ -118,7 +123,7 @@ fun <T> SegmentedSelector(
                                     .clip(SubTrackShapes.circle)
                                     .background(
                                         if (isActive) AccentGreen
-                                        else Color.White.copy(alpha = 0.06f)
+                                        else BorderDefault
                                     )
                                     .padding(horizontal = 5.dp, vertical = 2.dp)
                             ) {

@@ -1,5 +1,6 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.admin.sheets
 
+import com.gondroid.subtrack.core.util.amountInputOrNull
 import com.gondroid.subtrack.domain.util.formatTwoDecimals
 
 import com.gondroid.subtrack.resources.Res
@@ -73,7 +74,7 @@ fun EditMemberDataSheet(
             Spacer(Modifier.height(Spacing.m))
             STTextField(
                 value = amount,
-                onValueChange = { amount = it },
+                onValueChange = { typed -> amountInputOrNull(typed)?.let { amount = it } },
                 label = stringResource(Res.string.member_sheet_data_amount_label),
                 modifier = Modifier.fillMaxWidth(),
                 keyboardType = KeyboardType.Decimal

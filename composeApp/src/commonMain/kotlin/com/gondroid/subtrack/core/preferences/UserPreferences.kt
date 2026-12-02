@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import okio.Path.Companion.toPath
@@ -21,6 +22,9 @@ class UserPreferences(private val dataStore: DataStore<Preferences>) {
     companion object {
         private val ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         private val NOTIFICATION_PERMISSION_REQUESTED = booleanPreferencesKey("notif_permission_requested")
+        private val USAGE_ROLE = stringPreferencesKey("usage_role")
+        private val CHARGE_SENT = booleanPreferencesKey("charge_sent")
+        private val GETTING_STARTED_DISMISSED = booleanPreferencesKey("getting_started_dismissed")
     }
 
     val onboardingCompleted: Flow<Boolean>
@@ -36,4 +40,29 @@ class UserPreferences(private val dataStore: DataStore<Preferences>) {
     suspend fun setNotificationPermissionRequested(requested: Boolean) {
         dataStore.edit { it[NOTIFICATION_PERMISSION_REQUESTED] = requested }
     }
+
+    /** What the user said they use the app for in the onboarding; null if they skipped. */
+    val usageRole: Flow<UsageRole?>
+        get() = dataStore.data.map { prefs -> UsageRole.entries.find { it.name == prefs[USAGE_ROLE] } }
+
+    suspend fun setUsageRole(role: UsageRole) {
+        dataStore.edit { it[USAGE_ROLE] = role.name }
+    }
+
+    /** True once the user opened a WhatsApp charge; the app keeps no other record of sends. */
+    val chargeSent: Flow<Boolean>
+        get() = dataStore.data.map { it[CHARGE_SENT] ?: false }
+
+    suspend fun setChargeSent() {
+        dataStore.edit { it[CHARGE_SENT] = true }
+    }
+
+    val gettingStartedDismissed: Flow<Boolean>
+        get() = dataStore.data.map { it[GETTING_STARTED_DISMISSED] ?: false }
+
+    suspend fun dismissGettingStarted() {
+        dataStore.edit { it[GETTING_STARTED_DISMISSED] = true }
+    }
 }
+
+enum class UsageRole { CHARGE_OTHERS, PERSONAL, PAY_MY_SHARE }

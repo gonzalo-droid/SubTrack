@@ -1,9 +1,8 @@
 package com.gondroid.subtrack.feature.onboarding
 
+import com.gondroid.subtrack.platform.SignInLauncher
+import com.gondroid.subtrack.platform.rememberAppleSignIn
 import com.gondroid.subtrack.platform.rememberGoogleSignIn
-
-import com.gondroid.subtrack.resources.Res
-import com.gondroid.subtrack.resources.onboarding_success_fallback_name
 
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -30,13 +29,9 @@ import com.gondroid.subtrack.core.designsystem.animation.ONBOARDING_TRANSITION_M
 import com.gondroid.subtrack.core.designsystem.theme.BgPage
 import com.gondroid.subtrack.core.navigation.Route
 import com.gondroid.subtrack.feature.onboarding.screens.AuthOnboardingScreen
-import com.gondroid.subtrack.feature.onboarding.screens.FirstSubscriptionScreen
-import com.gondroid.subtrack.feature.onboarding.screens.NotificationsPermissionScreen
-import com.gondroid.subtrack.feature.onboarding.screens.OnboardingSuccessScreen
-import com.gondroid.subtrack.feature.onboarding.screens.ValueInsightsScreen
-import com.gondroid.subtrack.feature.onboarding.screens.ValueShareScreen
-import com.gondroid.subtrack.feature.onboarding.screens.ValueTrackerScreen
-import org.jetbrains.compose.resources.stringResource
+import com.gondroid.subtrack.core.preferences.UsageRole
+import com.gondroid.subtrack.feature.onboarding.screens.RoleScreen
+import com.gondroid.subtrack.feature.onboarding.screens.WelcomeScreen
 
 @Composable
 fun OnboardingFlow(
@@ -48,11 +43,8 @@ fun OnboardingFlow(
 
     val step by vm.currentStep.collectAsStateWithLifecycle()
     val authState by vm.authState.collectAsStateWithLifecycle()
-    val selectedService by vm.selectedService.collectAsStateWithLifecycle()
-    val isCreating by vm.isCreatingSubscription.collectAsStateWithLifecycle()
-    val createdServiceName by vm.createdServiceName.collectAsStateWithLifecycle()
-    val userFirstName by vm.userFirstName.collectAsStateWithLifecycle()
     val googleSignIn = rememberGoogleSignIn()
+    val appleSignIn = rememberAppleSignIn()
 
     // Each time the flow enters composition (first launch or after a sign-out) it starts over;
     // rememberSaveable keeps a rotation from restarting it.
@@ -64,6 +56,15 @@ fun OnboardingFlow(
         }
     }
     val scope = rememberCoroutineScope()
+    // The sheets are platform UI, so they run here; a closed sheet does nothing
+    fun signInWith(launcher: SignInLauncher) {
+        if (authState is AuthState.Authenticating) return
+        scope.launch {
+            launcher.signIn()
+                .onSuccess { credential -> credential?.let(vm::signIn) }
+                .onFailure { vm.onSignInSheetFailed() }
+        }
+    }
 
     AnimatedContent(
         targetState = step,
@@ -85,54 +86,27 @@ fun OnboardingFlow(
             .background(BgPage)
     ) { currentStep ->
         when (currentStep) {
-            OnboardingStep.VALUE_TRACKER -> ValueTrackerScreen(
-                onNext = vm::goToNextValue,
-                onSkip = vm::skipToAuth,
-                modifier = Modifier.fillMaxSize()
-            )
-            OnboardingStep.VALUE_SHARE -> ValueShareScreen(
-                onNext = vm::goToNextValue,
-                onSkip = vm::skipToAuth,
-                modifier = Modifier.fillMaxSize()
-            )
-            OnboardingStep.VALUE_INSIGHTS -> ValueInsightsScreen(
-                onNext = vm::goToNextValue,
-                onSkip = vm::skipToAuth,
+            OnboardingStep.WELCOME -> WelcomeScreen(
+                onStart = vm::goToAuth,
                 modifier = Modifier.fillMaxSize()
             )
             OnboardingStep.AUTH -> AuthOnboardingScreen(
                 authState = authState,
-                onGoogleSignIn = {
-                    // The account picker is platform UI, so it runs here; a closed picker does nothing
-                    scope.launch {
-                        googleSignIn.signIn()
-                            .onSuccess { token -> token?.let(vm::authenticateWithGoogle) }
-                            .onFailure { vm.onGoogleSignInFailed() }
-                    }
+                onGoogleSignIn = { signInWith(googleSignIn) },
+                appleButton = appleSignIn?.let { apple ->
+                    { modifier -> apple.button({ signInWith(apple.launcher) }, modifier) }
                 },
                 modifier = Modifier.fillMaxSize()
             )
-            OnboardingStep.NOTIFICATIONS -> NotificationsPermissionScreen(
-                onGrant = vm::onNotificationPromptDone,
-                onSkip = vm::onNotificationPromptDone,
-                progressStep = 1,
-                modifier = Modifier.fillMaxSize()
-            )
-            OnboardingStep.FIRST_SUBSCRIPTION -> FirstSubscriptionScreen(
-                popularServices = vm.popularServices,
-                selectedService = selectedService,
-                isCreating = isCreating,
-                onSelectService = vm::selectService,
-                onContinue = vm::createFirstSubscription,
-                onSkip = vm::skipFirstSubscription,
-                modifier = Modifier.fillMaxSize()
-            )
-            OnboardingStep.SUCCESS -> OnboardingSuccessScreen(
-                userName = userFirstName ?: stringResource(Res.string.onboarding_success_fallback_name),
-                createdServiceName = createdServiceName,
-                onAddAnother = { onComplete(Route.CreateSubscription()) },
-                onShareWithFriends = { onComplete(Route.CreateSubscription(startWithShared = true)) },
-                onGoHome = { onComplete(null) },
+            // The wizard asks amount, cutoff day and members, and ends on the WhatsApp invite
+            OnboardingStep.ROLE -> RoleScreen(
+                onContinue = { role ->
+                    scope.launch {
+                        vm.saveRole(role)
+                        onComplete(Route.CreateSubscription(startWithShared = role == UsageRole.CHARGE_OTHERS))
+                    }
+                },
+                onSkip = { onComplete(null) },
                 modifier = Modifier.fillMaxSize()
             )
         }

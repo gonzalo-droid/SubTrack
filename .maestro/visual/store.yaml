@@ -1,0 +1,23 @@
+# Capturas para la ficha de las tiendas (docs/tienda). No prueba nada por sí solo.
+appId: com.gondroid.subtrack
+---
+- runFlow: ../common/fresh_start.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}-inicio
+- tapOn: "Suscripciones"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Netflix Premium"
+- tapOn: "Netflix Premium"
+- extendedWaitUntil: { visible: "Más opciones", timeout: 8000 }
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}-detalle
+- tapOn: "Cobrar a 2 pendientes"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}-cobrar
+- tapOn: "Cerrar hoja"
+- waitForAnimationToEnd
+- tapOn: "Volver"
+- tapOn: "Personas"
+- waitForAnimationToEnd
+- takeScreenshot: ${OUT}-personas

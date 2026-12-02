@@ -15,11 +15,12 @@ appId: com.gondroid.subtrack
 - assertVisible: "¿Con quién la compartes?"
 - tapOn: "+ Agregar miembro"
 - tapOn: "Ej. María García"
+- waitForAnimationToEnd           # en iOS la hoja sigue subiendo y el texto se pierde
 - inputText: "Lucia Torres"
 - tapOn: "+51 9XX XXX XXX"
 - inputText: "987654321"
-- hideKeyboard
-- tapOn: "Agregar"
+- waitForAnimationToEnd               # la hoja sube con el teclado
+- tapOn: "Agregar"                  # con el teclado abierto
 - assertVisible: "Lucia Torres"
 - tapOn: "Continuar"
 - assertVisible: "Partes iguales"

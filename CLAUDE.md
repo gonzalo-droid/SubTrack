@@ -102,10 +102,19 @@ Cuando recibas una tarea:
    - Unit tests: `./gradlew :composeApp:testAndroidHostTest` (JVM) y `./gradlew :composeApp:iosSimulatorArm64Test` (`commonTest` en iOS)
    - Lint (debe quedar en 0 errores): `./gradlew :androidApp:lintDebug` (revisa también `composeApp`)
    - Screenshot tests: `./gradlew :composeApp:verifyRoborazziAndroidHostTest` (regrabar con `recordRoborazziAndroidHostTest` si el cambio visual es intencional)
-   - E2E: `.maestro/run.sh` con el emulador abierto (limpia datos y fija español antes de cada flujo; los flujos lanzan la app con `fakeAuth: true`, que en debug salta el login real de Google) (si Maestro no conecta, desinstala `dev.mobile.maestro` y `dev.mobile.maestro.test` y reintenta)
+   - E2E: `.maestro/run.sh` con el emulador abierto (limpia datos y fija español antes de cada flujo; los flujos lanzan la app con `fakeAuth: true`, que en debug salta el login real de Google) ; en iOS: `IOS_DEVICE=<udid> .maestro/run.sh` con la app Debug ya compilada; no corras las dos a la vez (si Maestro no conecta, desinstala `dev.mobile.maestro` y `dev.mobile.maestro.test` y reintenta)
+   - Flujos E2E: sin `point:` ni `hideKeyboard` (`run.sh` los rechaza), `optional` solo para avisos del sistema o de primera vez, y con el teclado en pantalla. Cada pantalla con campos tiene un flujo que escribe y guarda con el teclado abierto.
+   - Antes de subir a TestFlight: `.maestro/run.sh` en un iPhone normal y en un iPhone SE, en Android, `.maestro/visual/audit.sh <udid> …` (láminas y videos en `build/visual-audit/`, se revisan mirándolos) y la lista de `docs/prueba-en-iphone.md`. La fluidez se mide en Release, no en Debug.
    - iOS: `cd iosApp && xcodebuild -project iosApp.xcodeproj -scheme iosApp -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO build`; para entrar sin cuenta, lanza con `-fakeAuth` (solo Debug)
    - Versión: `./gradlew check` falla si `iosApp/Configuration/Config.xcconfig` no repite la de `libs.versions.toml` (VER-02)
 6. Reporta con un resumen breve de archivos tocados y por qué
+
+## Ramas y versiones (GIT-01 a GIT-08)
+
+- `master`: solo versiones publicadas, con tag `vX.Y.Z` en cada merge desde una `release/…`. Sin PRs directos.
+- `release/X.Y.Z`: candidata a tienda, creada desde `master`; su primer commit sube la versión en `libs.versions.toml` y en `iosApp/Configuration/Config.xcconfig`. Todos los PRs apuntan a la release abierta (hoy `release/0.1.0`). Al publicar: merge normal a `master`, tag `vX.Y.Z` y fecha en `CHANGELOG.md`.
+- `feature/…`, `fix/…`, `chore/…`: desde la release abierta, con PR a ella; se borran al unirlas.
+- `hotfix/…`: desde `master` hacia una `release/X.Y.(Z+1)` nueva.
 
 ## Publicación (firma y respaldos)
 

@@ -1,16 +1,30 @@
 package com.gondroid.subtrack.core.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.padding
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
+import org.koin.compose.viewmodel.koinViewModel
+
+import com.gondroid.subtrack.AppStateViewModel
+
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.gondroid.subtrack.feature.auth.AuthScreen
 import com.gondroid.subtrack.feature.profile.debug.DebugScreen
 import com.gondroid.subtrack.feature.createsubscription.CreateSubscriptionScreen
 import com.gondroid.subtrack.feature.dashboard.DashboardScreen
-import com.gondroid.subtrack.feature.onboarding.OnboardingScreen
 import com.gondroid.subtrack.feature.people.PeopleScreen
 import com.gondroid.subtrack.feature.profile.ProfileScreen
 import com.gondroid.subtrack.feature.profile.alias.AliasEditScreen
@@ -24,6 +38,17 @@ import androidx.compose.runtime.LaunchedEffect
 import com.gondroid.subtrack.feature.subscriptiondetail.history.MemberHistoryScreen
 import com.gondroid.subtrack.feature.profile.settings.SettingsScreen
 
+const val NAV_TRANSITION_MS = 220
+
+internal fun NavDestination?.isMainRoute(): Boolean =
+    this?.hasRoute(Route.Dashboard::class) == true ||
+    this?.hasRoute(Route.SubscriptionList::class) == true ||
+    this?.hasRoute(Route.People::class) == true ||
+    this?.hasRoute(Route.Profile::class) == true
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.betweenTabs() =
+    initialState.destination.isMainRoute() && targetState.destination.isMainRoute()
+
 @Composable
 fun SubTrackNavHost(
     navController: NavHostController,
@@ -32,31 +57,39 @@ fun SubTrackNavHost(
     pendingRoute: Route? = null,
     onPendingRouteOpened: () -> Unit = {}
 ) {
-    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
-
-        composable<Route.Onboarding> {
-            OnboardingScreen(onFinish = { navController.navigate(Route.Auth) })
+    val appState: AppStateViewModel = koinViewModel()
+    // Tabs switch at once; detail screens slide over a short distance. The defaults differ per platform
+    // (iOS slides the tabs too, Android cross-fades for 700 ms).
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        modifier = modifier,
+        enterTransition = {
+            if (betweenTabs()) EnterTransition.None
+            else slideInHorizontally(tween(NAV_TRANSITION_MS)) { it / 4 } + fadeIn(tween(NAV_TRANSITION_MS))
+        },
+        exitTransition = { if (betweenTabs()) ExitTransition.None else fadeOut(tween(NAV_TRANSITION_MS)) },
+        popEnterTransition = { if (betweenTabs()) EnterTransition.None else fadeIn(tween(NAV_TRANSITION_MS)) },
+        popExitTransition = {
+            if (betweenTabs()) ExitTransition.None
+            else slideOutHorizontally(tween(NAV_TRANSITION_MS)) { it / 4 } + fadeOut(tween(NAV_TRANSITION_MS))
         }
-
-        composable<Route.Auth> {
-            AuthScreen(onAuthenticated = {
-                navController.navigate(Route.Dashboard) {
-                    popUpTo(Route.Onboarding) { inclusive = true }
-                }
-            })
-        }
+    ) {
 
         composable<Route.Dashboard> {
             DashboardScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
                 onNavigateToCreate = { navController.navigate(Route.CreateSubscription()) },
-                onNavigateToNotifications = { /* TODO: [fase-futura] */ },
-                onNavigateToProfile = { navController.navigate(Route.Profile) }
+                onNavigateToProfile = { navController.navigate(Route.Profile) },
+                onNavigateToCreateShared = { navController.navigate(Route.CreateSubscription(startWithShared = true)) },
+                onNavigateToAlias = { navController.navigate(Route.AliasEdit) }
             )
         }
 
         composable<Route.SubscriptionList> {
             SubscriptionListScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
                 onCreateSubscription = { navController.navigate(Route.CreateSubscription()) }
             )
@@ -64,23 +97,23 @@ fun SubTrackNavHost(
 
         composable<Route.People> {
             PeopleScreen(
-                onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) }
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
+                onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
+                onCreateShared = { navController.navigate(Route.CreateSubscription(startWithShared = true)) }
             )
         }
 
         composable<Route.Profile> {
             ProfileScreen(
+                modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToTemplates = { navController.navigate(Route.Templates) },
                 onNavigateToReferral = { navController.navigate(Route.Referral) },
                 onNavigateToAliasEdit = { navController.navigate(Route.AliasEdit) },
                 onNavigateToEditUser = { navController.navigate(Route.EditUser) },
                 onNavigateToSettings = { navController.navigate(Route.Settings) },
                 onNavigateToEditTemplate = { id -> navController.navigate(Route.EditTemplate(id)) },
-                onDebugOnboarding = {
-                    navController.navigate(Route.Onboarding) {
-                        popUpTo(Route.Dashboard) { inclusive = true }
-                    }
-                },
+                // The root follows the same DataStore flag, so the real onboarding shows
+                onDebugOnboarding = appState::resetOnboarding,
                 onDebugData = { navController.navigate(Route.Debug) }
             )
         }

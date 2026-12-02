@@ -1,11 +1,16 @@
 package com.gondroid.subtrack.feature.subscriptiondetail.admin
 
+import com.gondroid.subtrack.domain.model.Template
+
+import com.gondroid.subtrack.domain.usecase.template.GetAllTemplatesUseCase
+
 import com.gondroid.subtrack.domain.util.monthKey
 
 import com.gondroid.subtrack.domain.util.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gondroid.subtrack.core.preferences.UserPreferences
 import com.gondroid.subtrack.domain.model.ContactInfo
 import com.gondroid.subtrack.domain.model.Member
 import com.gondroid.subtrack.domain.model.NewMemberData
@@ -76,8 +81,14 @@ class AdminDetailViewModel(
     private val removeMemberUseCase: RemoveMemberUseCase,
     private val markMemberAsPaidUseCase: MarkMemberAsPaidUseCase,
     private val pauseSubscriptionUseCase: PauseSubscriptionUseCase,
-    private val deleteSubscriptionUseCase: DeleteSubscriptionUseCase
+    private val deleteSubscriptionUseCase: DeleteSubscriptionUseCase,
+    getAllTemplates: GetAllTemplatesUseCase,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
+
+    /** The user's message templates (edited ones included) for the bulk reminder. */
+    val templates: StateFlow<List<Template>> = getAllTemplates()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
 
 
@@ -197,8 +208,14 @@ class AdminDetailViewModel(
     fun onBulkReminderSent(count: Int) {
         if (count == 0) return
         viewModelScope.launch {
+            userPreferences.setChargeSent()
             _events.emit(AdminDetailEvent.BulkReminderSent(count))
         }
+    }
+
+    /** Marks "Envía tu primer cobro" on Inicio's checklist. */
+    fun onReminderSent() {
+        viewModelScope.launch { userPreferences.setChargeSent() }
     }
 
     // ── Subscription actions (⋮ menu) ─────────────────────────────────────────

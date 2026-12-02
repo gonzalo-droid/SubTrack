@@ -1,0 +1,13 @@
+# División por porcentaje: el reparto propuesto se puede guardar tal cual.
+appId: com.gondroid.subtrack
+---
+- runFlow: common/fresh_start.yaml
+- runFlow: common/to_split_step.yaml
+- tapOn: "Por porcentajes"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Crear y enviar invitaciones"
+    retryTapIfNoChange: false
+- extendedWaitUntil:
+    visible: "Saltar por ahora|¡Listo!"
+    timeout: 8000

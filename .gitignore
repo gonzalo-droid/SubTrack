@@ -29,3 +29,14 @@ xcuserdata/
 *.xcuserstate
 /iosApp/build/
 DerivedData/
+
+# Store and marketing material (SEC-05): generated images live outside git
+/docs/capturas/
+/docs/tienda/capturas/
+/docs/tienda/salida/
+/store-screenshots/
+/marketing/
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log

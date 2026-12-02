@@ -12,6 +12,9 @@ appId: com.gondroid.subtrack
 - tapOn: "Continuar"
 - assertVisible: "3/3"
 - tapOn: "Usar sugerido.*"
+- scrollUntilVisible:                  # en pantallas bajas la grilla de días queda abajo
+    element: "28"
+    centerElement: true
 - tapOn: "28"
 - scrollUntilVisible:
     element: "Próximo cobro: 28 de .*"

@@ -1,5 +1,7 @@
 package com.gondroid.subtrack.feature.createsubscription.steps
 
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.ui.text.input.KeyboardType
 import com.gondroid.subtrack.resources.Res
 import com.gondroid.subtrack.resources.common_cancel
 import com.gondroid.subtrack.resources.create_subscription_add_member
@@ -84,11 +86,12 @@ fun MembersStep(
         ModalBottomSheet(
             onDismissRequest = { showAddSheet = false },
             sheetState = sheetState,
-            containerColor = Color.Transparent,
+            containerColor = BgSheet,
             dragHandle = null,
             shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         ) {
             WizardAddMemberSheetContent(
+                modifier = Modifier.imePadding(),
                 onMemberAdded = { member ->
                     onAddMember(member)
                     showAddSheet = false
@@ -206,7 +209,8 @@ private fun MemberRow(
 @Composable
 private fun WizardAddMemberSheetContent(
     onMemberAdded: (WizardMemberData) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     var name by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
@@ -217,6 +221,8 @@ private fun WizardAddMemberSheetContent(
             .fillMaxWidth()
             .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
             .background(BgSheet)
+            .then(modifier)
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = Spacing.base)
     ) {
         Box(
@@ -246,6 +252,7 @@ private fun WizardAddMemberSheetContent(
             onValueChange = { phone = it },
             label = stringResource(Res.string.create_subscription_add_member_phone_label),
             placeholder = "+51 9XX XXX XXX",
+            keyboardType = KeyboardType.Phone,
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(Spacing.l))

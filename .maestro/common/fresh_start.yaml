@@ -6,15 +6,17 @@ appId: com.gondroid.subtrack
     arguments:
       fakeAuth: true            # debug-only: skips the real Google/Firebase sign-in
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Empezar"
     timeout: 90000
-- tapOn: "Saltar"
+- tapOn: "Empezar"
+- extendedWaitUntil:
+    visible: "Continuar con Google"
+    timeout: 15000
 - tapOn: "Continuar con Google"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Saltar por ahora"
     timeout: 15000
-- tapOn: "Saltar"                 # primera suscripción: la omite
-- tapOn: "Ir al inicio"
+- tapOn: "Saltar por ahora"       # sin elegir rol: ni asistente ni checklist
 - extendedWaitUntil:
     visible: "Suscripciones"
     timeout: 30000

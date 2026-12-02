@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -27,9 +27,8 @@ class AliasEditViewModel(
 
     private val _draft = MutableStateFlow<AliasEditData?>(null)
 
-    val uiState = getUserAlias().map { alias ->
-        val current = _draft.value
-        if (current != null) return@map AliasEditUiState.Success(current)
+    val uiState = combine(getUserAlias(), _draft) { alias, current ->
+        if (current != null) return@combine AliasEditUiState.Success(current)
         AliasEditUiState.Success(
             AliasEditData(
                 yape = alias.yape ?: "",

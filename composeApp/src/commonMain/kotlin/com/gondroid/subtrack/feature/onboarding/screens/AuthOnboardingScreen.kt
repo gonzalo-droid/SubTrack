@@ -1,5 +1,13 @@
 package com.gondroid.subtrack.feature.onboarding.screens
 
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import com.gondroid.subtrack.core.designsystem.theme.BrandGoogleText
+
+import com.gondroid.subtrack.resources.common_error_offline
+
+import com.gondroid.subtrack.core.result.isConnectivity
+
 import com.gondroid.subtrack.core.util.textWithLinks
 
 import com.gondroid.subtrack.resources.Res
@@ -12,7 +20,6 @@ import com.gondroid.subtrack.resources.onboarding_auth_title
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +31,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -50,10 +58,7 @@ import com.gondroid.subtrack.core.designsystem.animation.rememberRotation
 import com.gondroid.subtrack.core.designsystem.icons.CustomIcons
 import com.gondroid.subtrack.core.designsystem.theme.AccentBlue
 import com.gondroid.subtrack.core.designsystem.theme.AccentGreen
-import com.gondroid.subtrack.core.designsystem.theme.BorderDefault
 import com.gondroid.subtrack.core.designsystem.theme.BgPage
-import com.gondroid.subtrack.core.designsystem.theme.BgSurface
-import com.gondroid.subtrack.core.designsystem.theme.BgSurfaceEl
 import com.gondroid.subtrack.core.designsystem.theme.Spacing
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackShapes
 import com.gondroid.subtrack.core.designsystem.theme.SubTrackTheme
@@ -67,7 +72,9 @@ import com.gondroid.subtrack.feature.onboarding.AuthState
 fun AuthOnboardingScreen(
     authState: AuthState,
     onGoogleSignIn: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Apple's own button, iOS only (App Store guideline 4.8); shown first and as large as Google's. */
+    appleButton: (@Composable (Modifier) -> Unit)? = null
 ) {
     val rotation by rememberRotation()
     val isLoading = authState is AuthState.Authenticating
@@ -84,11 +91,13 @@ fun AuthOnboardingScreen(
 
         // Logo
         Text(
-            buildString { append("SubTrack") },
+            buildAnnotatedString {
+                append("SubTrack")
+                withStyle(SpanStyle(color = AccentGreen)) { append(".") }
+            },
             style = SubTrackType.displayM,
             color = TextPrimary
         )
-        Text(".", style = SubTrackType.displayM, color = AccentGreen)
 
         Spacer(Modifier.weight(1f))
 
@@ -139,11 +148,17 @@ fun AuthOnboardingScreen(
         // Error message
         if (authState is AuthState.Error) {
             Text(
-                stringResource(Res.string.common_error_generic),
+                stringResource(if (authState.error.isConnectivity) Res.string.common_error_offline else Res.string.common_error_generic),
                 style = SubTrackType.bodyXS,
                 color = com.gondroid.subtrack.core.designsystem.theme.AccentRed,
                 textAlign = TextAlign.Center
             )
+            Spacer(Modifier.height(Spacing.s))
+        }
+
+        appleButton?.let { button ->
+            // The native view shows up a few frames late: this backing keeps its place during the slide
+            button(Modifier.fillMaxWidth().height(AUTH_BUTTON_HEIGHT).clip(SubTrackShapes.l).background(Color.White))
             Spacer(Modifier.height(Spacing.s))
         }
 
@@ -152,14 +167,12 @@ fun AuthOnboardingScreen(
             icon = { Icon(CustomIcons.Google, null, modifier = Modifier.size(20.dp), tint = Color.Unspecified) },
             text = stringResource(Res.string.onboarding_auth_google),
             containerColor = Color.White,
-            contentColor = Color(0xFF202124),
+            contentColor = BrandGoogleText,
             enabled = !isLoading,
             onClick = onGoogleSignIn,
             isLoading = isLoading,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth().heightIn(min = AUTH_BUTTON_HEIGHT)
         )
-
-        // Android only signs in with Google; Apple sign-in belongs to the iOS app (B3).
 
         Spacer(Modifier.height(Spacing.m))
 
@@ -178,6 +191,8 @@ fun AuthOnboardingScreen(
     }
 }
 
+private val AUTH_BUTTON_HEIGHT = 52.dp
+
 @Composable
 private fun AuthButton(
     icon: @Composable () -> Unit,
@@ -194,7 +209,7 @@ private fun AuthButton(
             .clip(SubTrackShapes.l)
             .background(containerColor)
             .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = Spacing.m, vertical = 14.dp),
+            .padding(horizontal = Spacing.m, vertical = Spacing.s),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
