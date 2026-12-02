@@ -10,6 +10,7 @@ import com.gondroid.subtrack.domain.util.today
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gondroid.subtrack.core.preferences.UserPreferences
 import com.gondroid.subtrack.domain.model.ContactInfo
 import com.gondroid.subtrack.domain.model.Member
 import com.gondroid.subtrack.domain.model.NewMemberData
@@ -81,7 +82,8 @@ class AdminDetailViewModel(
     private val markMemberAsPaidUseCase: MarkMemberAsPaidUseCase,
     private val pauseSubscriptionUseCase: PauseSubscriptionUseCase,
     private val deleteSubscriptionUseCase: DeleteSubscriptionUseCase,
-    getAllTemplates: GetAllTemplatesUseCase
+    getAllTemplates: GetAllTemplatesUseCase,
+    private val userPreferences: UserPreferences
 ) : ViewModel() {
 
     /** The user's message templates (edited ones included) for the bulk reminder. */
@@ -206,8 +208,14 @@ class AdminDetailViewModel(
     fun onBulkReminderSent(count: Int) {
         if (count == 0) return
         viewModelScope.launch {
+            userPreferences.setChargeSent()
             _events.emit(AdminDetailEvent.BulkReminderSent(count))
         }
+    }
+
+    /** Marks "Envía tu primer cobro" on Inicio's checklist. */
+    fun onReminderSent() {
+        viewModelScope.launch { userPreferences.setChargeSent() }
     }
 
     // ── Subscription actions (⋮ menu) ─────────────────────────────────────────

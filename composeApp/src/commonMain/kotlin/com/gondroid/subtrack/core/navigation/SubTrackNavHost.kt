@@ -81,7 +81,9 @@ fun SubTrackNavHost(
                 modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
                 onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
                 onNavigateToCreate = { navController.navigate(Route.CreateSubscription()) },
-                onNavigateToProfile = { navController.navigate(Route.Profile) }
+                onNavigateToProfile = { navController.navigate(Route.Profile) },
+                onNavigateToCreateShared = { navController.navigate(Route.CreateSubscription(startWithShared = true)) },
+                onNavigateToAlias = { navController.navigate(Route.AliasEdit) }
             )
         }
 
@@ -96,7 +98,8 @@ fun SubTrackNavHost(
         composable<Route.People> {
             PeopleScreen(
                 modifier = Modifier.padding(bottom = BOTTOM_NAV_HEIGHT),
-                onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) }
+                onNavigateToDetail = { id -> navController.navigate(Route.SubscriptionDetail(id)) },
+                onCreateShared = { navController.navigate(Route.CreateSubscription(startWithShared = true)) }
             )
         }
 

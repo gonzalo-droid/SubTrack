@@ -58,10 +58,13 @@ fun DashboardScreen(
     onNavigateToDetail: (String) -> Unit,
     onNavigateToCreate: () -> Unit,
     onNavigateToProfile: () -> Unit,
+    onNavigateToCreateShared: () -> Unit,
+    onNavigateToAlias: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val gettingStarted by viewModel.gettingStarted.collectAsStateWithLifecycle()
     val externalActions = koinInject<ExternalActions>()
     val messenger = LocalSnackbarMessenger.current
 
@@ -73,6 +76,19 @@ fun DashboardScreen(
         )
         is DashboardUiState.Success -> DashboardContent(
             data = state.data,
+            gettingStarted = gettingStarted,
+            onGettingStartedStep = { step ->
+                val shared = state.data.sharedSubscriptions
+                when (step) {
+                    GettingStartedStep.ADD_SUBSCRIPTION -> onNavigateToCreate()
+                    GettingStartedStep.SET_ALIAS -> onNavigateToAlias()
+                    // Members are added, and charges sent, from the detail of a shared subscription
+                    GettingStartedStep.ADD_PEOPLE, GettingStartedStep.SEND_CHARGE ->
+                        (shared.firstOrNull { it.members.isNotEmpty() } ?: shared.firstOrNull())
+                            ?.let { onNavigateToDetail(it.id) } ?: onNavigateToCreateShared()
+                }
+            },
+            onDismissGettingStarted = viewModel::dismissGettingStarted,
             onNavigateToDetail = onNavigateToDetail,
             onNavigateToCreate = onNavigateToCreate,
             onNavigateToProfile = onNavigateToProfile,
@@ -86,8 +102,8 @@ fun DashboardScreen(
                         amount = formatTwoDecimals(debtor.shareAmount),
                         adminName = state.data.user.name.substringBefore(" ")
                     )
-                    WhatsAppHelper.openWhatsApp(externalActions, phone, msg)?.let(messenger::show)
-                    viewModel.onReminderSent(memberId, subscriptionId)
+                    val error = WhatsAppHelper.openWhatsApp(externalActions, phone, msg)
+                    if (error == null) viewModel.onReminderSent() else messenger.show(error)
                 }
             },
             modifier = modifier.fillMaxSize()
@@ -100,6 +116,9 @@ fun DashboardScreen(
 @Composable
 internal fun DashboardContent(
     data: DashboardData,
+    gettingStarted: GettingStarted?,
+    onGettingStartedStep: (GettingStartedStep) -> Unit,
+    onDismissGettingStarted: () -> Unit,
     onNavigateToDetail: (String) -> Unit,
     onNavigateToCreate: () -> Unit,
     onNavigateToProfile: () -> Unit,
@@ -150,6 +169,18 @@ internal fun DashboardContent(
                         countProvider = { it.count },
                         modifier = Modifier.padding(horizontal = Spacing.base).fillMaxWidth()
                     )
+                }
+
+                // ── Getting started (only for users who charge others) ────────
+                gettingStarted?.let { state ->
+                    item {
+                        GettingStartedCard(
+                            state = state,
+                            onStepClick = onGettingStartedStep,
+                            onDismiss = onDismissGettingStarted,
+                            modifier = Modifier.padding(horizontal = Spacing.base)
+                        )
+                    }
                 }
 
                 // ── Dual hero row ─────────────────────────────────────────────
@@ -263,6 +294,9 @@ internal fun DashboardSuccessPreview() {
         val data = previewDashboardData()
         DashboardContent(
             data = data,
+            gettingStarted = GettingStarted(setOf(GettingStartedStep.ADD_SUBSCRIPTION, GettingStartedStep.ADD_PEOPLE)),
+            onGettingStartedStep = {},
+            onDismissGettingStarted = {},
             onNavigateToDetail = {},
             onNavigateToCreate = {},
             onNavigateToProfile = {},
@@ -284,6 +318,9 @@ internal fun DashboardPersonalOnlyPreview() {
         )
         DashboardContent(
             data = data,
+            gettingStarted = null,
+            onGettingStartedStep = {},
+            onDismissGettingStarted = {},
             onNavigateToDetail = {},
             onNavigateToCreate = {},
             onNavigateToProfile = {},

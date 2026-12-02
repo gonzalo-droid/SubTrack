@@ -101,6 +101,20 @@
     <string name="dashboard_empty_subtitle">Add your first subscription to start managing your spending.</string>
     <string name="dashboard_empty_cta">Add subscription</string>
 
+    <!-- Dashboard — getting started -->
+    <string name="dashboard_getting_started_title">Getting started</string>
+    <string name="dashboard_getting_started_progress">%1$d of %2$d</string>
+    <string name="dashboard_getting_started_dismiss_cd">Hide getting started</string>
+    <string name="dashboard_getting_started_done_state">Done</string>
+    <string name="dashboard_getting_started_add_subscription">Add your subscription</string>
+    <string name="dashboard_getting_started_add_subscription_desc">The one you pay each month.</string>
+    <string name="dashboard_getting_started_add_people">Add the people you share with</string>
+    <string name="dashboard_getting_started_add_people_desc">Add the members of a shared subscription.</string>
+    <string name="dashboard_getting_started_set_alias">Set where you get paid</string>
+    <string name="dashboard_getting_started_set_alias_desc">Your Yape, Plin or CCI goes in every charge.</string>
+    <string name="dashboard_getting_started_send_charge">Send your first charge</string>
+    <string name="dashboard_getting_started_send_charge_desc">SubTrack writes the message and you send it on WhatsApp.</string>
+
     <!-- WhatsApp -->
     <string name="whatsapp_not_installed">WhatsApp is not installed</string>
     <string name="whatsapp_invalid_phone">Invalid phone number</string>
@@ -612,14 +626,15 @@
     <string name="subscription_list_stat_personal">Personal</string>
     <string name="subscription_list_stat_shared">Shared</string>
     <string name="subscription_list_stat_monthly">Monthly</string>
-    <string name="subscription_list_empty">No subscriptions</string>
+    <string name="subscription_list_empty">No subscriptions here. Tap + to add one.</string>
     <string name="subscription_list_fab_cd">Create subscription</string>
     <string name="subscription_list_tag_admin">ADMIN</string>
     <string name="subscription_list_tag_member">MEMBER</string>
 
     <!-- People screen -->
     <string name="people_search_hint">Search person…</string>
-    <string name="people_empty">No people yet</string>
+    <string name="people_empty">People who owe you show up here. Share a subscription and add its members.</string>
+    <string name="people_empty_cta">Share a subscription</string>
     <string name="people_empty_search">No results</string>
     <string name="people_has_app_tag">APP</string>
     <string name="people_owes_label">owes</string>

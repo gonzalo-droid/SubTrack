@@ -2,6 +2,9 @@ package com.gondroid.subtrack.feature.people
 
 import com.gondroid.subtrack.resources.Res
 import com.gondroid.subtrack.resources.people_empty
+import com.gondroid.subtrack.resources.people_empty_cta
+import com.gondroid.subtrack.core.designsystem.components.buttons.SecondaryButton
+import androidx.compose.ui.text.style.TextAlign
 import com.gondroid.subtrack.resources.people_empty_i_owe
 import com.gondroid.subtrack.resources.people_empty_search
 import com.gondroid.subtrack.resources.people_i_owe_label
@@ -48,6 +51,7 @@ import androidx.compose.ui.semantics.semantics
 @Composable
 fun PeopleScreen(
     onNavigateToDetail: (String) -> Unit,
+    onCreateShared: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val viewModel: PeopleViewModel = koinViewModel()
@@ -111,9 +115,12 @@ fun PeopleScreen(
 
                     if (state.people.isEmpty()) {
                         item {
-                            Box(
+                            // With nothing shared yet, the empty list says how to get people here
+                            val guide = state.searchQuery.isBlank() && state.tab != PeopleTab.I_OWE
+                            Column(
                                 modifier = Modifier.fillMaxWidth().padding(Spacing.xxl),
-                                contentAlignment = Alignment.Center
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(Spacing.m)
                             ) {
                                 Text(
                                     text = when {
@@ -122,8 +129,15 @@ fun PeopleScreen(
                                         else -> stringResource(Res.string.people_empty)
                                     },
                                     style = SubTrackType.bodyM,
-                                    color = TextTertiary
+                                    color = TextTertiary,
+                                    textAlign = TextAlign.Center
                                 )
+                                if (guide) {
+                                    SecondaryButton(
+                                        text = stringResource(Res.string.people_empty_cta),
+                                        onClick = onCreateShared
+                                    )
+                                }
                             }
                         }
                     } else {
@@ -154,5 +168,5 @@ fun PeopleScreen(
 @Preview(showBackground = true, backgroundColor = 0xFF0A0A0C)
 @Composable
 private fun PeopleScreenPreview() {
-    SubTrackTheme { PeopleScreen(onNavigateToDetail = {}) }
+    SubTrackTheme { PeopleScreen(onNavigateToDetail = {}, onCreateShared = {}) }
 }
