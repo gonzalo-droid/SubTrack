@@ -12,16 +12,18 @@ appId: com.gondroid.subtrack
     text: "Cerrar sesión"
     rightOf: "Cancelar"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Empezar"
     timeout: 30000
 # Vuelve a entrar y elimina la cuenta desde Ajustes
-- tapOn: "Saltar"
+- tapOn: "Empezar"
+- extendedWaitUntil:
+    visible: "Continuar con Google"
+    timeout: 15000
 - tapOn: "Continuar con Google"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Saltar por ahora"
     timeout: 15000
-- tapOn: "Saltar"
-- tapOn: "Ir al inicio"
+- tapOn: "Saltar por ahora"
 - extendedWaitUntil:
     visible: "Suscripciones"
     timeout: 30000
@@ -36,5 +38,5 @@ appId: com.gondroid.subtrack
     text: "Eliminar"
     rightOf: "Cancelar"
 - extendedWaitUntil:
-    visible: "Saltar"
+    visible: "Empezar"
     timeout: 30000
