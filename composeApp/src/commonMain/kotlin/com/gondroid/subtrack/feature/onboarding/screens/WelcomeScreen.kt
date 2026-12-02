@@ -20,15 +20,14 @@ import com.gondroid.subtrack.core.designsystem.theme.BgApp
 import com.gondroid.subtrack.core.designsystem.theme.AccentPurple
 
 import com.gondroid.subtrack.resources.Res
-import com.gondroid.subtrack.resources.onboarding_next
-import com.gondroid.subtrack.resources.onboarding_share_bubble
-import com.gondroid.subtrack.resources.onboarding_share_calc_result
-import com.gondroid.subtrack.resources.onboarding_share_calc_total
-import com.gondroid.subtrack.resources.onboarding_share_desc_bold
-import com.gondroid.subtrack.resources.onboarding_share_desc_prefix
-import com.gondroid.subtrack.resources.onboarding_share_desc_suffix
-import com.gondroid.subtrack.resources.onboarding_share_title
-import com.gondroid.subtrack.resources.onboarding_value_eyebrow
+import com.gondroid.subtrack.resources.onboarding_welcome_bubble
+import com.gondroid.subtrack.resources.onboarding_welcome_calc_result
+import com.gondroid.subtrack.resources.onboarding_welcome_calc_total
+import com.gondroid.subtrack.resources.onboarding_welcome_cta
+import com.gondroid.subtrack.resources.onboarding_welcome_desc_bold
+import com.gondroid.subtrack.resources.onboarding_welcome_desc_prefix
+import com.gondroid.subtrack.resources.onboarding_welcome_eyebrow
+import com.gondroid.subtrack.resources.onboarding_welcome_title
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,7 +35,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.safeDrawingPadding
+import com.gondroid.subtrack.core.designsystem.components.buttons.PrimaryButton
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
@@ -75,34 +79,44 @@ private val MEMBER_COLORS = listOf(
 )
 private val MEMBER_INITIALS = listOf("M", "C", "S")
 
+/** The one screen before sign-in: what the app does, shown with the WhatsApp charge it writes. */
 @Composable
-fun ValueShareScreen(
-    onNext: () -> Unit,
-    onSkip: () -> Unit,
+fun WelcomeScreen(
+    onStart: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val description = buildAnnotatedString {
-        append(stringResource(Res.string.onboarding_share_desc_prefix))
+        append(stringResource(Res.string.onboarding_welcome_desc_prefix))
         withStyle(SpanStyle(color = TextPrimary, fontWeight = FontWeight.SemiBold)) {
-            append(stringResource(Res.string.onboarding_share_desc_bold))
+            append(stringResource(Res.string.onboarding_welcome_desc_bold))
         }
-        append(stringResource(Res.string.onboarding_share_desc_suffix))
     }
 
-    ValueSlideLayout(
-        progressCurrent = 1,
-        eyebrow = stringResource(Res.string.onboarding_value_eyebrow, 2),
-        eyebrowColor = AccentGreen,
-        title = stringResource(Res.string.onboarding_share_title),
-        description = description,
-        primaryCta = stringResource(Res.string.onboarding_next),
-        onPrimaryClick = onNext,
-        onSkip = onSkip,
-        modifier = modifier,
-        visualContent = {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+            .padding(horizontal = Spacing.base)
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            contentAlignment = Alignment.Center
+        ) {
             ShareVisual()
         }
-    )
+        Column(modifier = Modifier.padding(bottom = Spacing.s)) {
+            Text(stringResource(Res.string.onboarding_welcome_eyebrow).uppercase(), style = SubTrackType.monoXS, color = AccentGreen)
+            Spacer(Modifier.height(Spacing.s))
+            Text(stringResource(Res.string.onboarding_welcome_title), style = SubTrackType.displayS, color = TextPrimary)
+            Spacer(Modifier.height(Spacing.s))
+            Text(description, style = SubTrackType.bodyM, color = TextSecondary)
+        }
+        PrimaryButton(
+            text = stringResource(Res.string.onboarding_welcome_cta),
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.xl)
+        )
+    }
 }
 
 @Composable
@@ -122,7 +136,7 @@ private fun ShareVisual() {
                 .padding(horizontal = Spacing.m, vertical = Spacing.s)
         ) {
             Text(
-                stringResource(Res.string.onboarding_share_bubble),
+                stringResource(Res.string.onboarding_welcome_bubble),
                 style = SubTrackType.bodyXS,
                 color = Color.White
             )
@@ -165,14 +179,14 @@ private fun ShareVisual() {
             horizontalArrangement = Arrangement.spacedBy(Spacing.s)
         ) {
             Text(
-                stringResource(Res.string.onboarding_share_calc_total),
+                stringResource(Res.string.onboarding_welcome_calc_total),
                 style = SubTrackType.monoXS,
                 color = TextSecondary
             )
             Text("÷ 4", style = SubTrackType.monoXS, color = TextTertiary)
             Text("=", style = SubTrackType.monoXS, color = TextTertiary)
             Text(
-                stringResource(Res.string.onboarding_share_calc_result),
+                stringResource(Res.string.onboarding_welcome_calc_result),
                 style = SubTrackType.titleL,
                 color = AccentGreen
             )
@@ -182,8 +196,8 @@ private fun ShareVisual() {
 
 @Preview(showBackground = true, backgroundColor = 0xFF0A0A0C)
 @Composable
-private fun ValueSharePreview() {
+private fun WelcomePreview() {
     SubTrackTheme {
-        ValueShareScreen(onNext = {}, onSkip = {}, modifier = Modifier.fillMaxSize())
+        WelcomeScreen(onStart = {}, modifier = Modifier.fillMaxSize())
     }
 }

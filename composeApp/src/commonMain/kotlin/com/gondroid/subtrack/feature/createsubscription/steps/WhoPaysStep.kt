@@ -115,7 +115,7 @@ fun WhoPaysStep(
 }
 
 @Composable
-private fun WhoPaysOption(
+internal fun WhoPaysOption(
     icon: ImageVector,
     iconBg: Color,
     iconTint: Color,
